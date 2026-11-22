@@ -1,0 +1,48 @@
+<?= view('components/header', ['title' => 'IX ISKO Brasil 2027']) ?>
+
+<main>
+    <section class="hero d-flex align-items-center" id="evento">
+        <div class="container py-5">
+            <div class="row align-items-center g-5 py-lg-4">
+                <div class="col-lg-6">
+                    <span class="badge rounded-pill text-bg-warning mb-3 px-3 py-2">São Carlos · 2027</span>
+                    <h1 class="display-4 fw-bold mb-2">IX ISKO Brasil</h1>
+                    <div class="event-theme mb-4">
+                        <h2 class="event-theme-title">Produção, Organização e Socialização do Conhecimento</h2>
+                        <p class="event-theme-subtitle">em um contexto de inovação e complexidade cultural.</p>
+                    </div>
+                    <p class="lead text-secondary mb-4">Um espaço de encontro, reflexão e construção coletiva sobre a organização do conhecimento no Brasil.</p>
+                    <div class="d-flex flex-wrap gap-3" id="inscricoes">
+                        <a class="btn btn-primary btn-lg px-4" href="#submissoes">Saiba como participar</a>
+                        <a class="btn btn-outline-secondary btn-lg px-4" href="#programacao">Ver programação</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img class="img-fluid rounded-4 shadow hero-image" src="<?= base_url('assets/logo/logo.png') ?>" alt="Identidade visual do IX ISKO Brasil 2027 em São Carlos">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="programacao">
+        <div class="container py-4 text-center">
+            <p class="section-label mb-2">Acompanhe as novidades</p>
+            <h2 class="fw-bold">Uma programação feita para conectar</h2>
+            <p class="text-secondary mx-auto content-narrow">Palestras, mesas de debate e apresentações de trabalhos reunirão pesquisadores, estudantes e profissionais de todo o país.</p>
+        </div>
+    </section>
+
+    <section class="py-5" id="submissoes">
+        <div class="container py-4">
+            <div class="callout rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
+                <div>
+                    <h2 class="h3 fw-bold">Participe do IX ISKO Brasil</h2>
+                    <p class="mb-md-0 text-secondary">Em breve, divulgaremos o calendário de submissões e inscrições.</p>
+                </div>
+                <a class="btn btn-primary flex-shrink-0 mt-3 mt-md-0" href="mailto:isko@isko.org.br">Receber informações</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<?= view('components/footer') ?>
