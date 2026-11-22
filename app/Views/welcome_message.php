@@ -43,6 +43,8 @@
             </div>
         </div>
     </section>
+
+    <?= view('components/institutions', ['institutionGroups' => $institutionGroups ?? []]) ?>
 </main>
 
 <?= view('components/footer') ?>

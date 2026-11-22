@@ -60,6 +60,59 @@ body { color: #203232; }
 .section-label { color: var(--isko-teal); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .content-narrow { max-width: 42rem; }
 .callout { background: #e8f3f1; border-left: .4rem solid var(--isko-gold); }
+.institutions { background: #fff; border-top: 1px solid #e3eceb; }
+.institution-group + .institution-group { margin-top: 3rem; }
+.institution-group-title {
+    margin-bottom: 1.5rem;
+    color: var(--isko-teal-dark);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-align: center;
+}
+.institution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    align-items: stretch;
+    gap: 1.5rem;
+}
+.institution-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+.institution-link,
+.institution-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 7rem;
+    padding: .75rem;
+}
+.institution-link:focus-visible {
+    border-radius: .25rem;
+    outline: .2rem solid var(--isko-gold);
+    outline-offset: .2rem;
+}
+.institution-item img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 6rem;
+    object-fit: contain;
+}
+.institution-group--realization .institution-item img { max-height: 7rem; }
+.institution-group--organization .institution-item img { max-height: 6.5rem; }
+.institution-level {
+    margin-top: .5rem;
+    color: var(--isko-teal-dark);
+    font-size: .8rem;
+    font-weight: 600;
+    text-align: center;
+}
 .page-hero { color: #fff; background: linear-gradient(135deg, var(--isko-teal-dark), var(--isko-teal)); }
 .page-hero .section-label { color: #ffd166; }
 .page-hero .lead { color: rgba(255, 255, 255, .8); }
@@ -108,4 +161,11 @@ body { color: #203232; }
     .navbar-collapse { padding: 1rem 0 .25rem; }
     .navbar .btn { margin-top: .5rem; }
     .hero { min-height: auto; }
+}
+
+@media (max-width: 575.98px) {
+    .institution-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .institution-link,
+    .institution-logo { min-height: 6rem; padding: .5rem; }
+    .institution-item img { max-height: 5rem; }
 }
