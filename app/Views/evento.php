@@ -46,6 +46,8 @@
         </div>
     </section>
 
+    <?= view('components/travel_planner', ['travelPlanner' => $travelPlanner]) ?>
+
     <section class="py-5" id="hospedagens">
         <div class="container py-3">
             <h2 class="fw-bold">Hospedagens</h2>

@@ -12,6 +12,7 @@
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="<?= site_url('evento#data-evento') ?>">Data do evento</a></li>
                         <li><a class="dropdown-item" href="<?= site_url('evento#local-evento') ?>">Local do evento</a></li>
+                        <li><a class="dropdown-item" href="<?= site_url('evento#como-chegar') ?>">Como chegar</a></li>
                         <li><a class="dropdown-item" href="<?= site_url('evento#hospedagens') ?>">Hospedagens</a></li>
                     </ul>
                 </li>

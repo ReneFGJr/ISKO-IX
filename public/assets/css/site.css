@@ -147,6 +147,72 @@ body { color: #203232; }
     background: #e8f3f1;
     font-size: 2rem;
 }
+.travel-planner { background: #f5f8f8; }
+.travel-planner .breadcrumb a,
+.useful-links a { color: var(--isko-teal-dark); }
+.planner-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 2rem 0;
+}
+.planner-steps a {
+    padding: .6rem 1rem;
+    border-radius: 2rem;
+    color: var(--isko-teal-dark);
+    background: #e8f3f1;
+    font-weight: 600;
+    text-decoration: none;
+}
+.planner-steps a:hover,
+.planner-steps a:focus { color: #fff; background: var(--isko-teal); }
+.planner-card {
+    margin-top: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid #d9e5e4;
+    border-radius: 1rem;
+    background: #fff;
+}
+.planner-card h3 { margin-bottom: 1.25rem; color: var(--isko-teal-dark); font-size: 1.45rem; font-weight: 700; }
+.step-number {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-right: .4rem;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--isko-teal);
+    font-size: 1rem;
+}
+.recommendation,
+.itinerary { padding: 1rem; border-left: .3rem solid var(--isko-gold); background: var(--isko-cream); }
+.comparison-table { border: 1px solid #d9e5e4; border-radius: .6rem; }
+.transport-card { padding: 1.25rem; border: 1px solid #d9e5e4; border-radius: .75rem; }
+.transport-card h4 { color: var(--isko-teal-dark); font-size: 1.05rem; }
+.transport-card dl { margin-bottom: 1rem; }
+.transport-card dt { font-size: .8rem; color: #607372; }
+.transport-card dd { margin-bottom: .5rem; }
+.iata { align-self: start; padding: .25rem .5rem; border-radius: .35rem; color: #fff; background: var(--isko-teal); font-weight: 700; }
+.reference-item { display: flex; gap: .5rem; align-items: center; height: 100%; padding: .75rem; background: #f5f8f8; }
+.cost-simulator { border-top: .2rem solid var(--isko-gold); background: #f8fbfa; }
+.cost-simulator > summary { padding: 1rem; color: var(--isko-teal-dark); cursor: pointer; font-size: 1.15rem; font-weight: 700; }
+.cost-simulator > :not(summary) { margin-right: 1rem; margin-left: 1rem; }
+.cost-simulator fieldset { margin: 1.5rem 0; padding-top: 1rem; border-top: 1px solid #d9e5e4; }
+.cost-simulator legend { float: none; width: auto; margin: 0; color: var(--isko-teal-dark); font-size: 1rem; font-weight: 700; }
+.cost-results { padding: 1.25rem; border-radius: .75rem; color: #fff; background: var(--isko-teal-dark); }
+.cost-results h4 { color: #fff; }
+.cost-total { display: flex; flex-direction: column; height: 100%; padding: 1rem; border: 1px solid rgba(255,255,255,.3); border-radius: .5rem; }
+.cost-total strong { color: #ffd166; font-size: 1.5rem; }
+.cost-breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1rem 0; }
+.cost-breakdown div { padding: .75rem; background: rgba(255,255,255,.08); }
+.cost-breakdown dt { font-size: .8rem; font-weight: 400; }
+.cost-breakdown dd { margin: 0; font-weight: 700; }
+.cost-results .table { --bs-table-bg: transparent; --bs-table-color: #fff; --bs-table-border-color: rgba(255,255,255,.25); }
+.cost-results caption { color: rgba(255,255,255,.8); }
+.form-status { display: inline-block; color: var(--isko-teal-dark); font-size: .9rem; }
+.useful-links li + li { margin-top: .4rem; }
+.travel-planner :focus-visible { outline: .2rem solid var(--isko-gold); outline-offset: .15rem; }
 [id] { scroll-margin-top: 5rem; }
 
 .site-footer { background: #143e3d; }
@@ -168,4 +234,14 @@ body { color: #203232; }
     .institution-link,
     .institution-logo { min-height: 6rem; padding: .5rem; }
     .institution-item img { max-height: 5rem; }
+    .planner-steps { display: grid; grid-template-columns: 1fr 1fr; }
+    .planner-steps a { padding: .55rem .7rem; font-size: .85rem; text-align: center; }
+    .planner-card { padding: 1rem; }
+    .cost-breakdown { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+    header, nav, footer, .planner-steps, .travel-planner > .container > :not(#roteiro-viagem) { display: none !important; }
+    .travel-planner, .planner-card { padding: 0; border: 0; background: #fff; }
+    #roteiro-viagem button { display: none; }
 }

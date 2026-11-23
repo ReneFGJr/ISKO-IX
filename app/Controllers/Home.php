@@ -15,7 +15,11 @@ class Home extends BaseController
 
     public function evento(): string
     {
-        return view('evento');
+        $travelPlanner = config('TravelPlanner');
+
+        return view('evento', [
+            'travelPlanner' => $travelPlanner,
+        ]);
     }
 
     public function programacao(): string
