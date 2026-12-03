@@ -1,5 +1,9 @@
 <?= view('components/header', ['title' => 'IX ISKO Brasil 2027']) ?>
 
+<?php if ($showIntro ?? true): ?>
+    <?= view('components/site_intro') ?>
+<?php endif; ?>
+
 <main>
     <section class="hero d-flex align-items-center" id="evento">
         <div class="container py-5">

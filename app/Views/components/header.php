@@ -11,13 +11,23 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
 </head>
 <body class="d-flex flex-column min-vh-100">
+<?php
+$eventTimezone = new DateTimeZone('America/Sao_Paulo');
+$eventStartDate = new DateTimeImmutable('2027-06-23', $eventTimezone);
+$today = new DateTimeImmutable('today', $eventTimezone);
+$eventStarted = $today >= $eventStartDate;
+$daysUntilEvent = $today->diff($eventStartDate)->days;
+?>
 <header class="site-header border-bottom">
     <div class="container pt-3 pt-lg-4 pb-0">
         <div class="row align-items-center g-3">
             <div class="col-lg-7">
                 <a class="d-flex align-items-center gap-3 text-decoration-none site-header-brand" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
                     <img class="site-header-logo" src="<?= base_url('assets/logo/header-2027.png') ?>" alt="IX ISKO Brasil 2027, São Carlos">
-                    <small class="event-header-date"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>23-25 jun. 2027</small>
+                    <span class="d-flex flex-column">
+                        <small class="event-header-date"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>23-25 jun. 2027</small>
+                        <small class="event-countdown<?= $eventStarted ? ' event-countdown--started' : '' ?>" aria-live="polite"><?= $eventStarted ? 'Começou!' : ($daysUntilEvent === 1 ? 'Falta 1 dia' : 'Faltam ' . $daysUntilEvent . ' dias') ?></small>
+                    </span>
                 </a>
             </div>
             <div class="col-lg-5 d-none d-lg-block text-lg-end">

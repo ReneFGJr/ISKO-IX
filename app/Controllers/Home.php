@@ -10,6 +10,7 @@ class Home extends BaseController
 
         return view('welcome_message', [
             'institutionGroups' => $institutions->groups,
+            'showIntro' => $this->request->getCookie('isko_intro_skip') !== '1',
         ]);
     }
 

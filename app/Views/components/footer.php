@@ -21,8 +21,11 @@
         </div>
     </div>
     <div class="footer-bottom py-3">
-        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
+        <div class="container footer-bottom-content small">
             <span>&copy; <?= date('Y') ?> ISKO Brasil. Todos os direitos reservados.</span>
+            <div class="footer-logo-card">
+                <img src="<?= base_url('assets/logo/isko-international.png') ?>" alt="International Society for Knowledge Organization">
+            </div>
             <span>IX ISKO Brasil · São Carlos 2027</span>
         </div>
     </div>
