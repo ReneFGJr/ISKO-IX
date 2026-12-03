@@ -12,16 +12,12 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 <header class="site-header border-bottom">
-    <div class="container py-3 py-lg-4">
+    <div class="container pt-3 pt-lg-4 pb-0">
         <div class="row align-items-center g-3">
             <div class="col-lg-7">
-                <a class="d-inline-flex align-items-center gap-3 text-decoration-none" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
-                    <span class="brand-mark" aria-hidden="true">IX</span>
-                    <span>
-                        <strong class="d-block fs-4 lh-1 text-dark">ISKO Brasil 2027</strong>
-                        <small class="text-secondary">São Carlos · São Paulo</small>
-                        <small class="event-header-date d-block mt-1"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>23-25 jun. 2027</small>
-                    </span>
+                <a class="d-flex align-items-center gap-3 text-decoration-none site-header-brand" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
+                    <img class="site-header-logo" src="<?= base_url('assets/logo/header-2027.png') ?>" alt="IX ISKO Brasil 2027, São Carlos">
+                    <small class="event-header-date"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>23-25 jun. 2027</small>
                 </a>
             </div>
             <div class="col-lg-5 d-none d-lg-block text-lg-end">

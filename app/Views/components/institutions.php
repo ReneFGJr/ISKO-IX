@@ -17,11 +17,21 @@ $visibleGroups = array_filter(
                 <div class="institution-group institution-group--<?= esc($groupKey, 'attr') ?>">
                     <h3 class="institution-group-title"><?= esc($group['label']) ?></h3>
                     <div class="institution-grid">
-                        <?php foreach ($group['institutions'] as $institution): ?>
+                        <?php
+                        $institutions = $group['institutions'];
+                        usort(
+                            $institutions,
+                            static fn (array $left, array $right): int => ($left['order'] ?? 0) <=> ($right['order'] ?? 0)
+                        );
+                        ?>
+                        <?php foreach ($institutions as $institution): ?>
                             <?php
                             $logo = base_url($institution['logo']);
                             $name = $institution['name'];
                             $url = $institution['url'] ?? null;
+                            $logoBackgroundClass = ! empty($institution['logoBackground'])
+                                ? 'institution-logo-art--' . esc($institution['logoBackground'], 'attr')
+                                : '';
                             ?>
                             <div class="institution-item">
                                 <?php if ($url !== null && $url !== ''): ?>
@@ -30,7 +40,13 @@ $visibleGroups = array_filter(
                                     <div class="institution-logo">
                                 <?php endif; ?>
 
+                                <?php if ($logoBackgroundClass !== ''): ?>
+                                    <span class="<?= esc($logoBackgroundClass, 'attr') ?>">
+                                <?php endif; ?>
                                 <img src="<?= esc($logo, 'attr') ?>" alt="<?= esc($name, 'attr') ?>" loading="lazy">
+                                <?php if ($logoBackgroundClass !== ''): ?>
+                                    </span>
+                                <?php endif; ?>
 
                                 <?php if ($url !== null && $url !== ''): ?>
                                     </a>

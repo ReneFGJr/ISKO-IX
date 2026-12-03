@@ -13,7 +13,11 @@ class Institutions extends BaseConfig
      * - name: nome completo da instituicao (obrigatorio);
      * - logo: caminho relativo dentro de public/ (obrigatorio);
      * - url: site oficial; deixe null quando nao houver URL confirmada;
+     * - order: ordem de exibicao dentro da categoria (opcional; padrao 0);
      * - sponsorshipLevel: modalidade oficial de patrocinio (opcional).
+     *
+     * A chave de cada grupo define a categoria; mantenha os grupos na ordem
+     * realization, organization, support e sponsorship.
      */
     public array $groups = [
         'realization' => [
@@ -26,7 +30,33 @@ class Institutions extends BaseConfig
         ],
         'support' => [
             'label' => 'Apoio institucional',
-            'institutions' => [],
+            'institutions' => [
+                [
+                    'name' => 'Universidade Federal do Rio Grande do Sul',
+                    'logo' => 'assets/logo/ufrgs.svg',
+                    'url' => 'https://www.ufrgs.br/site/',
+                    'order' => 1,
+                ],
+                [
+                    'name' => 'Universidade Federal de São Carlos',
+                    'logo' => 'assets/logo/ufscar.svg',
+                    'url' => 'https://www.ufscar.br/',
+                    'order' => 2,
+                    'logoBackground' => 'ufscar-orange',
+                ],
+                [
+                    'name' => 'Universidade Estadual Paulista "Júlio de Mesquita Filho"',
+                    'logo' => 'assets/logo/unesp.svg',
+                    'url' => 'https://www2.unesp.br/',
+                    'order' => 3,
+                ],
+                [
+                    'name' => 'Prefeitura do Campus USP de Ribeirão Preto',
+                    'logo' => 'assets/logo/usp-ribeirao-preto.png',
+                    'url' => 'https://www.prefeiturarp.usp.br/',
+                    'order' => 4,
+                ],
+            ],
         ],
         'sponsorship' => [
             'label' => 'Patrocínio',
