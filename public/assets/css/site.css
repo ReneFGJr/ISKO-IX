@@ -131,6 +131,7 @@ body.site-intro-open { overflow: hidden; }
 .event-countdown { color: #b45309; font-weight: 600; white-space: nowrap; }
 .event-countdown--started { color: #dc2626; }
 .event-kicker { color: var(--isko-teal); font-weight: 600; }
+.event-kicker-logo { display: block; width: 6rem; height: 6rem; object-fit: contain; }
 .navbar {
     background: var(--isko-teal-dark);
     box-shadow: 0 .25rem .65rem rgba(13, 48, 47, .24);

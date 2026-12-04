@@ -21,7 +21,7 @@ $daysUntilEvent = $today->diff($eventStartDate)->days;
 <header class="site-header border-bottom">
     <div class="container pt-3 pt-lg-4 pb-0">
         <div class="row align-items-center g-3">
-            <div class="col-lg-7">
+            <div class="col-lg-5">
                 <a class="d-flex align-items-center gap-3 text-decoration-none site-header-brand" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
                     <img class="site-header-logo" src="<?= base_url('assets/logo/header-2027.png') ?>" alt="IX ISKO Brasil 2027, São Carlos">
                     <span class="d-flex flex-column">
@@ -30,8 +30,11 @@ $daysUntilEvent = $today->diff($eventStartDate)->days;
                     </span>
                 </a>
             </div>
+            <div class="col-lg-2 d-flex justify-content-center">
+                <img class="event-kicker-logo" src="<?= base_url('assets/logo/isko-brasil-mark.png') ?>" alt="Logo da ISKO Brasil">
+            </div>
             <div class="col-lg-5 d-none d-lg-block text-lg-end">
-                <span class="event-kicker"><i class="bi bi-calendar3 me-2" aria-hidden="true"></i>Organização do conhecimento em diálogo</span>
+                <span class="event-kicker">ISKO Brasil - 20 anos de história</span>
             </div>
         </div>
     </div>
