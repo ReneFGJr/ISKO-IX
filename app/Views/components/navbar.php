@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm" aria-label="Navegação principal">
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Navegação principal">
     <div class="container">
         <a class="navbar-brand d-lg-none fw-semibold" href="<?= site_url('/') ?>">ISKO Brasil</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menu de navegação">

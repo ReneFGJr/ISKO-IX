@@ -51,4 +51,4 @@
     <?= view('components/institutions', ['institutionGroups' => $institutionGroups ?? []]) ?>
 </main>
 
-<?= view('components/footer') ?>
+<?= view('components/footer', ['showIntroLink' => true]) ?>

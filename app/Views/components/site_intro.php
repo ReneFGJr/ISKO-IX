@@ -33,7 +33,7 @@
     <span class="visually-hidden" data-intro-sound-status aria-live="polite"></span>
 
     <div class="site-intro__content">
-        <h1 id="site-intro-title">Bem-vindo à IX ISKO Brasil!</h1>
+        <h1 id="site-intro-title">Bem-vindo ao IX ISKO Brasil!</h1>
         <button class="site-intro__enter" type="button" data-intro-enter>CLIQUE AQUI</button>
     </div>
 

@@ -5,6 +5,16 @@
         return;
     }
 
+    const currentUrl = new URL(window.location.href);
+
+    if (currentUrl.searchParams.get('intro') === '1') {
+        const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+
+        document.cookie = `isko_intro_skip=; Max-Age=0; Path=/; SameSite=Lax${secure}`;
+        currentUrl.searchParams.delete('intro');
+        window.history.replaceState({}, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`);
+    }
+
     const enterButton = intro.querySelector('[data-intro-enter]');
     const skipCheckbox = intro.querySelector('[data-intro-skip]');
     const soundButton = intro.querySelector('[data-intro-sound]');

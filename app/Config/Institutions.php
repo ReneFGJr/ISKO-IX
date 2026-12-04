@@ -22,7 +22,13 @@ class Institutions extends BaseConfig
     public array $groups = [
         'realization' => [
             'label' => 'Realização',
-            'institutions' => [],
+            'institutions' => [
+                [
+                    'name' => 'International Society for Knowledge Organization',
+                    'logo' => 'assets/logo/isko-international.png',
+                    'order' => 1,
+                ],
+            ],
         ],
         'organization' => [
             'label' => 'Organização',
