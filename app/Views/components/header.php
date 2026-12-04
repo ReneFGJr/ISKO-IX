@@ -19,7 +19,7 @@ $eventStarted = $today >= $eventStartDate;
 $daysUntilEvent = $today->diff($eventStartDate)->days;
 ?>
 <header class="site-header border-bottom">
-    <div class="container pt-3 pt-lg-4 pb-0">
+    <div class="container pt-3 pt-lg-4 pb-3 pb-lg-4">
         <div class="row align-items-center g-3">
             <div class="col-lg-5">
                 <a class="d-flex align-items-center gap-3 text-decoration-none site-header-brand" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
