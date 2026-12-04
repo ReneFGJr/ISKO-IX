@@ -29,10 +29,36 @@
     </section>
 
     <section class="py-5 bg-light" id="programacao">
-        <div class="container py-4 text-center">
-            <p class="section-label mb-2">Acompanhe as novidades</p>
-            <h2 class="fw-bold">Uma programação feita para conectar</h2>
-            <p class="text-secondary mx-auto content-narrow">Palestras, mesas de debate e apresentações de trabalhos reunirão pesquisadores, estudantes e profissionais de todo o país.</p>
+        <div class="container py-4">
+            <h2 class="section-label event-news-heading mb-4 text-center" id="event-news-heading">Acompanhe as notícias</h2>
+            <div class="carousel slide event-news-carousel" id="eventNewsCarousel" aria-labelledby="event-news-heading">
+                <div class="carousel-inner">
+                    <?php foreach ($eventNewsItems as $index => $item): ?>
+                        <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
+                            <a class="event-news-card-link" href="<?= site_url('noticias/' . $item['slug']) ?>">
+                                <article class="event-news-card mx-auto p-4 p-md-5 text-center">
+                                    <img class="event-news-card-background" src="<?= base_url($item['image']) ?>" alt="">
+                                    <div class="event-news-card-content">
+                                        <h3 class="h2 fw-bold mb-3"><?= esc($item['title']) ?></h3>
+                                        <p class="text-secondary mb-0"><?= esc($item['summary']) ?></p>
+                                    </div>
+                                </article>
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+                <button class="event-news-control event-news-control--prev" type="button" data-bs-target="#eventNewsCarousel" data-bs-slide="prev" aria-label="Notícia anterior">
+                    <span aria-hidden="true">&lsaquo;</span>
+                </button>
+                <button class="event-news-control event-news-control--next" type="button" data-bs-target="#eventNewsCarousel" data-bs-slide="next" aria-label="Próxima notícia">
+                    <span aria-hidden="true">&rsaquo;</span>
+                </button>
+                <div class="carousel-indicators event-news-indicators">
+                    <?php foreach ($eventNewsItems as $index => $item): ?>
+                        <button type="button" data-bs-target="#eventNewsCarousel" data-bs-slide-to="<?= $index ?>" class="<?= $index === 0 ? 'active' : '' ?>" aria-label="Ir para a notícia <?= $index + 1 ?>" <?= $index === 0 ? 'aria-current="true"' : '' ?>></button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
         </div>
     </section>
 
