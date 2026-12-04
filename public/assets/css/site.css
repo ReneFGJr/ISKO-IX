@@ -186,25 +186,29 @@ body.site-intro-open { overflow: hidden; }
         aspect-ratio: auto;
         object-fit: cover;
         object-position: right center;
-        transform: translateX(12%);
+        transform: translateX(24%);
         filter: saturate(1.45) contrast(1.05);
         border-radius: 0 !important;
         box-shadow: none !important;
         -webkit-mask-image: linear-gradient(
             to right,
-            transparent 0%,
-            transparent 24%,
-            rgba(0, 0, 0, .12) 36%,
-            rgba(0, 0, 0, .5) 54%,
-            #000 72%
+            rgba(0, 0, 0, .1) 0%,
+            rgba(0, 0, 0, .16) 8%,
+            rgba(0, 0, 0, .27) 17%,
+            rgba(0, 0, 0, .43) 26%,
+            rgba(0, 0, 0, .65) 34%,
+            rgba(0, 0, 0, .84) 39%,
+            #000 42%
         );
         mask-image: linear-gradient(
             to right,
-            transparent 0%,
-            transparent 24%,
-            rgba(0, 0, 0, .12) 36%,
-            rgba(0, 0, 0, .5) 54%,
-            #000 72%
+            rgba(0, 0, 0, .1) 0%,
+            rgba(0, 0, 0, .16) 8%,
+            rgba(0, 0, 0, .27) 17%,
+            rgba(0, 0, 0, .43) 26%,
+            rgba(0, 0, 0, .65) 34%,
+            rgba(0, 0, 0, .84) 39%,
+            #000 42%
         );
     }
 }
