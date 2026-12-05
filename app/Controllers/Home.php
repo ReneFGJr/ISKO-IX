@@ -3,17 +3,19 @@
 namespace App\Controllers;
 
 use CodeIgniter\Exceptions\PageNotFoundException;
+use DateTimeImmutable;
+use DateTimeZone;
 
 class Home extends BaseController
 {
     public function index(): string
     {
         $institutions = config('Institutions');
-        $eventNews = config('EventNews');
+        $eventNewsItems = array_slice($this->getEventNewsByPublicationDate(), 0, 3);
 
         return view('welcome_message', [
             'institutionGroups' => $institutions->groups,
-            'eventNewsItems' => $eventNews->items,
+            'eventNewsItems' => $eventNewsItems,
             'showIntro' => $this->request->getGet('intro') === '1'
                 || $this->request->getCookie('isko_intro_skip') !== '1',
         ]);
@@ -40,10 +42,17 @@ class Home extends BaseController
 
     public function noticias(): string
     {
-        $eventNews = config('EventNews');
+        $timezone = new DateTimeZone('America/Sao_Paulo');
+        $now = new DateTimeImmutable('now', $timezone);
+        $eventNewsItems = array_map(static function (array $item) use ($now, $timezone): array {
+            $publishedAt = new DateTimeImmutable($item['publishedAt'], $timezone);
+            $item['isNew'] = $now >= $publishedAt && $now < $publishedAt->modify('+10 days');
+
+            return $item;
+        }, $this->getEventNewsByPublicationDate());
 
         return view('noticias', [
-            'eventNewsItems' => $eventNews->items,
+            'eventNewsItems' => $eventNewsItems,
         ]);
     }
 
@@ -65,5 +74,21 @@ class Home extends BaseController
     public function contato(): string
     {
         return view('contato');
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function getEventNewsByPublicationDate(): array
+    {
+        $eventNews = config('EventNews');
+        $items = $eventNews->items;
+
+        usort(
+            $items,
+            static fn (array $left, array $right): int => strcmp($right['publishedAt'], $left['publishedAt']),
+        );
+
+        return $items;
     }
 }

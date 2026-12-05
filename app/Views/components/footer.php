@@ -19,6 +19,9 @@
                 <a class="footer-contact" href="mailto:isko@isko.org.br"><i class="bi bi-envelope me-2" aria-hidden="true"></i>isko@isko.org.br</a>
             </div>
         </div>
+        <div class="footer-logo-stage">
+            <img class="footer-logo-3d" src="<?= base_url('assets/logo/isko-brasil-mark.png') ?>" alt="Logo da ISKO Brasil em perspectiva">
+        </div>
     </div>
     <div class="footer-bottom py-3">
         <div class="container footer-bottom-content small">
