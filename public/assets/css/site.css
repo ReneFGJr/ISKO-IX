@@ -522,8 +522,6 @@ body.site-intro-open { overflow: hidden; }
 .event-schedule-search .form-select:focus { border-color: var(--isko-teal); box-shadow: 0 0 0 .2rem rgba(31, 112, 109, .14); }
 .event-schedule-reset { min-height: 3rem; border: 1px solid #cbd9d8; color: var(--isko-teal-dark); background: #fff; font-weight: 650; }
 .event-schedule-reset:hover { border-color: var(--isko-teal); color: var(--isko-teal-dark); background: #e8f3f1; }
-.event-schedule-apply { min-height: 3rem; color: #fff; background: var(--isko-teal-dark); font-weight: 700; }
-.event-schedule-apply:hover { color: #fff; background: var(--isko-teal); }
 .event-schedule-result-count { color: #667775; font-size: .85rem; }
 .event-schedule-entry-list { display: grid; gap: .85rem; }
 .event-schedule-entry {

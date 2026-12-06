@@ -62,12 +62,6 @@ $roomTitles = array_column($scheduleRooms, 'title', 'id');
                             <button class="btn event-schedule-reset w-100" type="button" data-schedule-reset>Limpar filtros</button>
                         </div>
                     </div>
-                    <div class="row g-3 mt-1">
-                        <div class="col-lg-2 ms-lg-auto">
-                            <button class="btn event-schedule-apply w-100" type="button" data-schedule-apply>Buscar</button>
-                        </div>
-                    </div>
-
                     <div class="event-schedule-results mt-4" id="apresentacao-trabalhos">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <h3 class="h5 fw-bold mb-0">Atividades e apresentações de trabalhos</h3>

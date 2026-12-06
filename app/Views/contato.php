@@ -23,7 +23,7 @@
             <div class="contact-card rounded-4 p-4 p-md-5 mx-auto shadow-sm">
                 <div class="contact-icon mx-auto mb-4" aria-hidden="true"><i class="bi bi-envelope"></i></div>
                 <h2 class="h3 fw-bold text-center">Envie uma mensagem</h2>
-                <p class="text-secondary mb-4 text-center">Preencha o formulário para enviar sua dúvida ou solicitação diretamente à equipe da ISKO.</p>
+                <p class="text-secondary mb-4 text-center">Preencha o formulário para enviar sua dúvida ou solicitação diretamente à equipe da ISKO Brasil.</p>
 
                 <?php if (is_string($contactSuccess ?? null) && $contactSuccess !== ''): ?>
                     <div class="alert alert-success" role="status"><?= esc($contactSuccess) ?></div>

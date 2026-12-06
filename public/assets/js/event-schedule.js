@@ -15,7 +15,6 @@
     const emptyMessage = app.querySelector('[data-schedule-empty-message]');
     const summary = app.querySelector('[data-schedule-summary]');
     const resetButton = app.querySelector('[data-schedule-reset]');
-    const applyButton = app.querySelector('[data-schedule-apply]');
     let activeDay = 'all';
 
     const normalize = (value) => value
@@ -113,7 +112,6 @@
 
     searchInput.addEventListener('input', filterEntries);
     roomFilter.addEventListener('change', filterEntries);
-    applyButton.addEventListener('click', filterEntries);
     resetButton.addEventListener('click', () => {
         searchInput.value = '';
         roomFilter.value = 'all';
