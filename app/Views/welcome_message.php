@@ -31,7 +31,7 @@
     <section class="py-5 bg-light" id="programacao">
         <div class="container py-4">
             <h2 class="section-label event-news-heading mb-4 text-center" id="event-news-heading">Acompanhe as notícias</h2>
-            <div class="carousel slide event-news-carousel" id="eventNewsCarousel" aria-labelledby="event-news-heading">
+            <div class="carousel slide event-news-carousel" id="eventNewsCarousel" data-bs-ride="carousel" data-bs-interval="3000" aria-labelledby="event-news-heading">
                 <div class="carousel-inner">
                     <?php foreach ($eventNewsItems as $index => $item): ?>
                         <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
