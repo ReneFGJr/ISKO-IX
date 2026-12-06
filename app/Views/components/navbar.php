@@ -19,8 +19,8 @@
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="<?= site_url('programacao') ?>" role="button" data-bs-toggle="dropdown" aria-expanded="false">Programação</a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="<?= site_url('programacao#programacao-geral') ?>">Geral</a></li>
-                        <li><a class="dropdown-item" href="<?= site_url('programacao#apresentacao-trabalhos') ?>">Apresentação de trabalhos</a></li>
+                        <li><a class="dropdown-item" href="<?= site_url('programacao/geral') ?>">Programação geral</a></li>
+                        <li><a class="dropdown-item" href="<?= site_url('programacao/agenda') ?>">Agenda e apresentações</a></li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown">
@@ -32,7 +32,7 @@
                         <li><a class="dropdown-item" href="<?= site_url('submissao#template-apresentacao') ?>">Template da Apresentação</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="<?= rtrim(site_url('/'), '/') ?>#inscricoes">Inscrições</a></li>
+                <li class="nav-item"><a class="nav-link" href="<?= site_url('inscricoes') ?>">Inscrições</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= site_url('noticias') ?>">Notícias</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= site_url('contato') ?>">Contato</a></li>
             </ul>

@@ -30,14 +30,50 @@ class Home extends BaseController
         ]);
     }
 
-    public function programacao(): string
+    public function programacaoGeral(): string
     {
-        return view('programacao');
+        $timezone = new DateTimeZone('America/Sao_Paulo');
+        $today = new DateTimeImmutable('today', $timezone);
+        $upcomingMoments = [];
+
+        foreach (config('EventMilestones')->items as $moment) {
+            $startDate = new DateTimeImmutable($moment['date'], $timezone);
+            $endDate = new DateTimeImmutable($moment['endDate'] ?? $moment['date'], $timezone);
+
+            if ($endDate < $today) {
+                continue;
+            }
+
+            $moment['dateLabel'] = isset($moment['endDate'])
+                ? $startDate->format('d') . '–' . $endDate->format('d/m/Y')
+                : $startDate->format('d/m/Y');
+            $upcomingMoments[] = $moment;
+        }
+
+        return view('programacao', [
+            'upcomingMoments' => $upcomingMoments,
+        ]);
+    }
+
+    public function programacaoAgenda(): string
+    {
+        $eventSchedule = config('EventSchedule');
+
+        return view('programacao_agenda', [
+            'scheduleActivities' => $eventSchedule->activities,
+            'scheduleDays' => $eventSchedule->days,
+            'scheduleRooms' => $eventSchedule->rooms,
+        ]);
     }
 
     public function submissao(): string
     {
         return view('submissao');
+    }
+
+    public function inscricoes(): string
+    {
+        return view('inscricoes');
     }
 
     public function noticias(): string
@@ -74,6 +110,74 @@ class Home extends BaseController
     public function contato(): string
     {
         return view('contato');
+    }
+
+    public function enviarContato(): string
+    {
+        $cleanString = static fn (mixed $value): string => is_string($value) ? trim($value) : '';
+        $data = [
+            'name' => $cleanString($this->request->getPost('name')),
+            'email' => $cleanString($this->request->getPost('email')),
+            'message' => $cleanString($this->request->getPost('message')),
+        ];
+        $rules = [
+            'name' => [
+                'label' => 'Nome',
+                'rules' => 'required|max_length[120]',
+            ],
+            'email' => [
+                'label' => 'E-mail',
+                'rules' => 'required|valid_email|max_length[254]',
+            ],
+            'message' => [
+                'label' => 'Mensagem',
+                'rules' => 'required|max_length[5000]',
+            ],
+        ];
+        $messages = [
+            'name' => [
+                'required' => 'Informe seu nome.',
+                'max_length' => 'O nome deve ter no máximo 120 caracteres.',
+            ],
+            'email' => [
+                'required' => 'Informe seu e-mail.',
+                'valid_email' => 'Informe um endereço de e-mail válido.',
+                'max_length' => 'O e-mail deve ter no máximo 254 caracteres.',
+            ],
+            'message' => [
+                'required' => 'Escreva sua mensagem.',
+                'max_length' => 'A mensagem deve ter no máximo 5.000 caracteres.',
+            ],
+        ];
+
+        if (! $this->validateData($data, $rules, $messages)) {
+            return view('contato', [
+                'contactErrors' => $this->validator->getErrors(),
+                'oldInput' => $data,
+            ]);
+        }
+
+        $email = service('email');
+        $email->setFrom('isko@isko.org.br', 'IX ISKO Brasil 2027');
+        $email->setTo('isko@isko.org.br');
+        $email->setReplyTo($data['email']);
+        $email->setSubject('Mensagem enviada pelo formulário de contato');
+        $email->setMessage(
+            "Nome: {$data['name']}\nE-mail: {$data['email']}\n\nMensagem:\n{$data['message']}",
+        );
+
+        if (! $email->send()) {
+            log_message('error', 'Unable to send a message submitted through the contact form.');
+
+            return view('contato', [
+                'contactError' => 'Não foi possível enviar sua mensagem. Tente novamente ou escreva para isko@isko.org.br.',
+                'oldInput' => $data,
+            ]);
+        }
+
+        return view('contato', [
+            'contactSuccess' => 'Mensagem enviada com sucesso.',
+        ]);
     }
 
     /**

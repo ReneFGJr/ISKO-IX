@@ -1,0 +1,27 @@
+{
+  "id": "./index.php/programacao",
+  "name": "IX ISKO Brasil 2027 — Programação",
+  "short_name": "IX ISKO 2027",
+  "description": "Agenda interativa do IX ISKO Brasil 2027, em São Carlos, SP.",
+  "lang": "pt-BR",
+  "start_url": "./index.php/programacao",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#155e59",
+  "categories": ["education", "events"],
+  "icons": [
+    {
+      "src": "./assets/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

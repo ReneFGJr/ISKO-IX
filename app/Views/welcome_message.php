@@ -7,7 +7,7 @@
 <main>
     <section class="hero d-flex align-items-center" id="evento">
         <div class="container py-5">
-            <div class="row align-items-center g-5 py-lg-4">
+            <div class="row align-items-center g-4 g-lg-5 py-lg-4">
                 <div class="col-lg-6">
                     <span class="badge rounded-pill text-bg-warning mb-3 px-3 py-2">São Carlos · 2027</span>
                     <h1 class="display-4 fw-bold mb-2">IX ISKO Brasil</h1>
@@ -18,11 +18,30 @@
                     <p class="lead text-secondary mb-4">Um espaço de encontro, reflexão e construção coletiva sobre a organização do conhecimento no Brasil.</p>
                     <div class="d-flex flex-wrap gap-3" id="inscricoes">
                         <a class="btn btn-primary btn-lg px-4" href="#submissoes">Saiba como participar</a>
-                        <a class="btn btn-outline-secondary btn-lg px-4" href="#programacao">Ver programação</a>
+                        <a class="btn btn-outline-secondary btn-lg px-4" href="<?= site_url('programacao/geral') ?>">Ver programação</a>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <img class="img-fluid rounded-4 shadow hero-image" src="<?= base_url('assets/logo/logo.png') ?>" alt="Identidade visual do IX ISKO Brasil 2027 em São Carlos">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-app-promo py-4" aria-labelledby="home-app-promo-title">
+        <div class="container">
+            <div class="home-app-promo-card rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
+                <div>
+                    <p class="home-app-promo-kicker mb-2">Agenda do evento no celular</p>
+                    <h2 class="home-app-promo-title h4 mb-3" id="home-app-promo-title">acompanhe a programação do IX ISKO Brasil 2027</h2>
+                    <div class="home-app-promo-platforms" aria-label="Disponível para Android e iOS">
+                        <span class="home-app-platform"><i class="bi bi-android" aria-hidden="true"></i>Android</span>
+                        <span class="home-app-platform"><i class="bi bi-apple" aria-hidden="true"></i>iOS</span>
+                    </div>
+                </div>
+                <div class="home-app-promo-action mt-4 mt-md-0">
+                    <button class="btn home-pwa-install" type="button" data-pwa-install aria-describedby="home-pwa-install-help">Baixar app</button>
+                    <p class="home-pwa-install-help mt-2 mb-0" id="home-pwa-install-help" data-pwa-install-help aria-live="polite">Instale em seu dispositivo móvel e tenha a IX ISKO Brasil na palma da sua mão.</p>
                 </div>
             </div>
         </div>

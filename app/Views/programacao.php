@@ -1,25 +1,37 @@
-<?= view('components/header', ['title' => 'Programação | IX ISKO Brasil 2027']) ?>
+<?= view('components/header', ['title' => 'Programação geral | IX ISKO Brasil 2027']) ?>
 
 <main>
     <section class="page-hero py-5">
         <div class="container py-4">
-            <span class="section-label">Conteúdo e atividades</span>
-            <h1 class="display-5 fw-bold mt-2 mb-3">Programação</h1>
-            <p class="lead mb-0 content-narrow">Confira a estrutura prevista para os encontros, debates e apresentações.</p>
+            <span class="section-label">IX ISKO Brasil · 2027</span>
+            <h1 class="display-5 fw-bold mt-2 mb-3">Programação geral</h1>
+            <p class="lead mb-0 content-narrow">Confira as principais datas do IX ISKO Brasil 2027.</p>
         </div>
     </section>
 
     <section class="py-5" id="programacao-geral">
         <div class="container py-3">
-            <h2 class="fw-bold">Programação geral</h2>
-            <div class="notice-card rounded-4 p-4 mt-4"><i class="bi bi-clock me-2" aria-hidden="true"></i>A programação detalhada será publicada em breve.</div>
-        </div>
-    </section>
+            <div class="event-milestones rounded-4 p-4 p-md-5">
+                <?php if ($upcomingMoments !== []): ?>
+                    <div class="row g-3">
+                        <?php foreach ($upcomingMoments as $moment): ?>
+                            <div class="col-md-4">
+                                <article class="event-milestone-card rounded-4 h-100 p-4">
+                                    <time class="event-milestone-date" datetime="<?= esc($moment['date']) ?>"><?= esc($moment['dateLabel']) ?></time>
+                                    <h2 class="h5 fw-bold mt-3"><?= esc($moment['title']) ?></h2>
+                                    <p class="text-secondary mb-0"><?= esc($moment['description']) ?></p>
+                                </article>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php else: ?>
+                    <p class="text-secondary mb-0">Novas datas e momentos importantes serão divulgados em breve.</p>
+                <?php endif; ?>
+            </div>
 
-    <section class="py-5 bg-light" id="apresentacao-trabalhos">
-        <div class="container py-3">
-            <h2 class="fw-bold">Apresentação de trabalhos</h2>
-            <p class="text-secondary content-narrow mb-0">Horários, salas e orientações para as apresentações serão disponibilizados após a conclusão do processo de avaliação.</p>
+            <div class="text-center mt-4">
+                <a class="btn btn-primary px-4" href="<?= site_url('programacao/agenda') ?>">Ver agenda e apresentações</a>
+            </div>
         </div>
     </section>
 </main>

@@ -1,5 +1,17 @@
 # CodeIgniter 4 Framework
 
+## Aplicativo instalável da programação
+
+A agenda do IX ISKO Brasil pode ser instalada como PWA em Android e iOS, sem publicação em lojas:
+
+- Android: na página inicial do site, toque em **Baixar app**; se o navegador não abrir a instalação, use o menu e escolha **Instalar app**.
+- iPhone/iPad: na página inicial, toque em **Baixar app** para ver as instruções; no Safari, use **Compartilhar** e depois **Adicionar à Tela de Início**.
+- A página da programação é carregada do site ao abrir o app; é necessária conexão com a internet para receber as atualizações mais recentes.
+- O service worker atualiza a página da agenda pela rede e armazena apenas arquivos estáticos públicos para uso do app. Não armazena páginas de formulário nem dados enviados.
+- A instalação requer HTTPS em produção (localhost é permitido para desenvolvimento). O PWA não solicita permissões de localização, câmera, contatos ou notificações.
+
+O PWA não é publicado na Google Play ou App Store. Antes da disponibilização pública, a ISKO Brasil deve revisar e publicar sua política de privacidade e confirmar as informações legais do site, inclusive o tratamento das mensagens enviadas pelo formulário de contato.
+
 ## What is CodeIgniter?
 
 CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
