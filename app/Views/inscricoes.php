@@ -13,7 +13,7 @@
         <div class="container py-3">
             <div class="row g-4">
                 <div class="col-lg-6">
-                    <article class="card shadow-sm border-0 h-100">
+                    <article class="card registration-option-card shadow-sm border-0 h-100">
                         <div class="card-body d-flex flex-column p-4 p-md-5">
                             <h2 class="h3 fw-bold">Inscrição para o evento</h2>
                             <p class="text-secondary">As inscrições para a IX ISKO Brasil 2027 serão abertas em breve. O acesso ao formulário estará disponível nesta página.</p>
@@ -22,7 +22,7 @@
                     </article>
                 </div>
                 <div class="col-lg-6">
-                    <article class="card shadow-sm border-0 h-100">
+                    <article class="card registration-option-card shadow-sm border-0 h-100">
                         <div class="card-body d-flex flex-column p-4 p-md-5">
                             <h2 class="h3 fw-bold">Associe-se à ISKO Brasil</h2>
                             <p class="text-secondary">Acesse o sistema de Associações da ISKO Brasil para realizar ou gerenciar sua associação.</p>

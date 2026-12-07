@@ -453,6 +453,9 @@ body.site-intro-open { overflow: hidden; }
     font-size: 3rem;
 }
 .notice-card { color: var(--isko-teal-dark); background: var(--isko-cream); border: 1px solid #f3d58f; }
+.registration-option-card {
+    background: #e8f3f1;
+}
 .event-milestones { background: #f5f8f8; border: 1px solid #dfe9e8; }
 .event-milestone-card { border-top: .3rem solid var(--isko-teal); background: #fff; box-shadow: 0 .25rem .75rem rgba(13, 48, 47, .08); }
 .event-milestone-date {
@@ -740,6 +743,80 @@ body.site-intro-open { overflow: hidden; }
 [id] { scroll-margin-top: 5rem; }
 
 .site-footer { background: #143e3d; }
+
+.pwa-app {
+    background: linear-gradient(160deg, #f1f8f6 0%, #fff 42%, #fff8e9 100%);
+}
+.pwa-app .navbar { display: none; }
+.pwa-app .site-header .container > .row { position: relative; min-height: 6rem; }
+.pwa-app .site-header .row > .col-lg-5:first-child { width: 100%; }
+.pwa-app .site-header .row > .col-lg-2 {
+    position: absolute;
+    top: 50%;
+    right: .5rem;
+    width: auto;
+    padding: 0;
+    transform: translateY(-50%);
+}
+.pwa-app .site-header .row > .col-lg-5:last-child { display: none !important; }
+.pwa-app .site-header-brand { max-width: calc(100% - 6.75rem); transform: none; }
+.pwa-app .site-header-logo { max-width: 8rem; max-height: 5rem; }
+.pwa-app .event-kicker-logo { width: 5.5rem; height: 5.5rem; }
+.pwa-app .event-schedule-app {
+    border-color: #c8dfdb;
+    border-radius: 1.75rem;
+    box-shadow: 0 1rem 2.5rem rgba(13, 48, 47, .14);
+}
+.pwa-app .event-schedule-app-header {
+    background: linear-gradient(125deg, #123f3d 0%, #1f706d 58%, #319184 100%);
+}
+.pwa-app .event-schedule-day-button { border-radius: 1rem; }
+.pwa-app .event-schedule-day-button.is-active { box-shadow: 0 .35rem .85rem rgba(20, 80, 78, .24); }
+.pwa-app .event-schedule-day-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--isko-teal) #e8f3f1;
+    scrollbar-width: thin;
+    padding: .25rem .25rem .75rem;
+}
+.pwa-app .event-schedule-day-button { flex: 0 0 auto; scroll-snap-align: start; }
+.pwa-app .event-schedule-type-filter { display: flex; flex-wrap: wrap; gap: .6rem; }
+.pwa-app .event-schedule-type-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem .95rem;
+    border: 1px solid #cbd9d8;
+    border-radius: 999px;
+    color: var(--isko-teal-dark);
+    background: #fff;
+    font-weight: 700;
+    transition: color .16s ease, background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.pwa-app .event-schedule-type-button:hover { border-color: var(--isko-teal); transform: translateY(-1px); }
+.pwa-app .event-schedule-type-button.is-active { border-color: var(--isko-teal-dark); color: #fff; background: var(--isko-teal-dark); }
+.pwa-app .event-schedule-entry {
+    animation: pwa-entry-in .28s ease both;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pwa-app .event-schedule-entry:hover {
+    transform: translateY(-2px);
+    border-color: #9dc5c0;
+    box-shadow: 0 .5rem 1.1rem rgba(13, 48, 47, .1);
+}
+.pwa-app .event-schedule-presentation-panel:not([hidden]) { animation: pwa-entry-in .22s ease both; }
+@keyframes pwa-entry-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pwa-app .event-schedule-entry,
+    .pwa-app .event-schedule-presentation-panel:not([hidden]) { animation: none; }
+    .pwa-app .event-schedule-entry { transition: none; }
+}
+
 .footer-logo-stage { display: flex; justify-content: center; perspective: 700px; padding-top: 2rem; }
 .footer-logo-3d {
     display: block;

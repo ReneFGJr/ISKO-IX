@@ -4,6 +4,7 @@
 $scheduleDays = $scheduleDays ?? [];
 $scheduleActivities = $scheduleActivities ?? [];
 $scheduleRooms = $scheduleRooms ?? [];
+$eventNewsItems = $eventNewsItems ?? [];
 $roomTitles = array_column($scheduleRooms, 'title', 'id');
 ?>
 
@@ -12,7 +13,7 @@ $roomTitles = array_column($scheduleRooms, 'title', 'id');
         <div class="container py-4">
             <span class="section-label">IX ISKO Brasil · 23–25 jun. 2027</span>
             <h1 class="display-5 fw-bold mt-2 mb-3">Agenda e apresentações</h1>
-            <p class="lead mb-0 content-narrow">Consulte as atividades e apresentações de trabalhos por dia, autor, título ou sala.</p>
+            <p class="lead mb-0 content-narrow">Consulte as atividades e apresentações de trabalhos.</p>
         </div>
     </section>
 
@@ -39,6 +40,15 @@ $roomTitles = array_column($scheduleRooms, 'title', 'id');
                                 <small><?= esc($day['weekday']) ?></small>
                             </button>
                         <?php endforeach; ?>
+                    </div>
+
+                    <div class="event-schedule-type-filter mb-4" role="group" aria-label="Tipo de programação" data-pwa-only hidden>
+                        <button class="event-schedule-type-button is-active" type="button" data-schedule-type="all" aria-pressed="true">
+                            <i class="bi bi-list-check" aria-hidden="true"></i>Todas as atividades
+                        </button>
+                        <button class="event-schedule-type-button" type="button" data-schedule-type="presentations" aria-pressed="false">
+                            <i class="bi bi-easel" aria-hidden="true"></i>Somente apresentações
+                        </button>
                     </div>
 
                     <div class="row g-3 align-items-end event-schedule-search">
@@ -115,6 +125,7 @@ $roomTitles = array_column($scheduleRooms, 'title', 'id');
                                     data-schedule-entry
                                     data-date="<?= esc($activity['date'], 'attr') ?>"
                                     data-title="<?= esc($activity['title'], 'attr') ?>"
+                                    data-is-presentation="<?= $isPresentationBlock || ($activity['type'] ?? '') === 'presentation' ? 'true' : 'false' ?>"
                                     data-authors="<?= esc($activityAuthors, 'attr') ?>"
                                     data-room="<?= esc($activityRoom, 'attr') ?>"
                                     data-rooms="<?= esc(implode(',', $activityRooms), 'attr') ?>"
@@ -205,6 +216,47 @@ $roomTitles = array_column($scheduleRooms, 'title', 'id');
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4" id="agenda-app-links" aria-labelledby="agenda-app-links-heading" data-pwa-only hidden>
+        <div class="container py-3">
+            <h2 class="h3 fw-bold mb-3" id="agenda-app-links-heading">Acesse também</h2>
+            <div class="d-flex flex-wrap gap-3">
+                <a class="btn btn-outline-primary" href="https://isko.org.br/" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-box-arrow-up-right me-2" aria-hidden="true"></i>Site da ISKO Brasil
+                </a>
+                <a class="btn btn-outline-primary" href="<?= site_url('/') ?>">
+                    <i class="bi bi-house me-2" aria-hidden="true"></i>Site do evento do IX ISKO Brasil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" aria-labelledby="agenda-news-heading" data-pwa-only hidden>
+        <div class="container py-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <span class="section-label">Fique por dentro</span>
+                    <h2 class="h2 fw-bold mt-2 mb-0" id="agenda-news-heading">Últimas notícias</h2>
+                </div>
+                <a class="btn btn-outline-primary" href="<?= site_url('noticias') ?>">Ver todas as notícias</a>
+            </div>
+            <div class="row g-4">
+                <?php foreach ($eventNewsItems as $item): ?>
+                    <div class="col-sm-6 col-lg-4">
+                        <a class="event-news-list-link" href="<?= site_url('noticias/' . $item['slug']) ?>">
+                            <article class="card event-news-list-card shadow-sm h-100">
+                                <img class="card-img-top event-news-thumbnail" src="<?= base_url($item['image']) ?>" alt="">
+                                <div class="card-body d-flex flex-column justify-content-center p-3">
+                                    <h3 class="h4 fw-bold"><?= esc($item['title']) ?></h3>
+                                    <p class="text-secondary mb-0"><?= esc($item['summary']) ?></p>
+                                </div>
+                            </article>
+                        </a>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>

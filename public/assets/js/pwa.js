@@ -1,4 +1,11 @@
 (() => {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+        || navigator.standalone === true;
+    document.body.classList.toggle('pwa-app', isStandalone);
+    document.querySelectorAll('[data-pwa-only]').forEach((section) => {
+        section.hidden = !isStandalone;
+    });
+
     const manifestLink = document.querySelector('link[rel="manifest"]');
 
     if ('serviceWorker' in navigator && manifestLink) {
@@ -24,8 +31,6 @@
         return;
     }
 
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches
-        || navigator.standalone === true;
     const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent)
         || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     let installPrompt = null;

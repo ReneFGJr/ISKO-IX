@@ -33,7 +33,7 @@
             <div class="home-app-promo-card rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
                 <div>
                     <p class="home-app-promo-kicker mb-2">Agenda do evento no celular</p>
-                    <h2 class="home-app-promo-title h4 mb-3" id="home-app-promo-title">acompanhe a programação do IX ISKO Brasil 2027</h2>
+                    <h2 class="home-app-promo-title h4 mb-3" id="home-app-promo-title">Veja as últimas notícias e a programação do IX ISKO Brasil em primeira mão!</h2>
                     <div class="home-app-promo-platforms" aria-label="Disponível para Android e iOS">
                         <span class="home-app-platform"><i class="bi bi-android" aria-hidden="true"></i>Android</span>
                         <span class="home-app-platform"><i class="bi bi-apple" aria-hidden="true"></i>iOS</span>

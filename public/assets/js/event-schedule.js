@@ -8,6 +8,7 @@
     const searchInput = app.querySelector('[data-schedule-search]');
     const roomFilter = app.querySelector('[data-schedule-room]');
     const dayButtons = Array.from(app.querySelectorAll('[data-schedule-day]'));
+    const typeButtons = Array.from(app.querySelectorAll('[data-schedule-type]'));
     const presentationToggleButtons = Array.from(app.querySelectorAll('[data-presentation-toggle]'));
     const presentationRoomCards = Array.from(app.querySelectorAll('[data-presentation-room]'));
     const emptyState = app.querySelector('[data-schedule-empty]');
@@ -16,6 +17,7 @@
     const summary = app.querySelector('[data-schedule-summary]');
     const resetButton = app.querySelector('[data-schedule-reset]');
     let activeDay = 'all';
+    let activeType = 'all';
 
     const normalize = (value) => value
         .normalize('NFD')
@@ -40,12 +42,13 @@
                 entry.dataset.presentationSearch,
             ].join(' '));
             const matchesDay = activeDay === 'all' || entry.dataset.date === activeDay;
+            const matchesType = activeType === 'all' || entry.dataset.isPresentation === 'true';
             const roomIds = (entry.dataset.rooms || entry.dataset.room || '')
                 .split(',')
                 .filter(Boolean);
             const matchesRoom = selectedRoom === 'all' || roomIds.includes(selectedRoom);
             const matchesQuery = query === '' || searchText.includes(query);
-            const isVisible = matchesDay && matchesRoom && matchesQuery;
+            const isVisible = matchesDay && matchesType && matchesRoom && matchesQuery;
 
             entry.hidden = !isVisible;
 
@@ -110,15 +113,38 @@
         });
     });
 
+    typeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            activeType = button.dataset.scheduleType;
+
+            typeButtons.forEach((typeButton) => {
+                const isActive = typeButton === button;
+
+                typeButton.classList.toggle('is-active', isActive);
+                typeButton.setAttribute('aria-pressed', String(isActive));
+            });
+
+            filterEntries();
+        });
+    });
+
     searchInput.addEventListener('input', filterEntries);
     roomFilter.addEventListener('change', filterEntries);
     resetButton.addEventListener('click', () => {
         searchInput.value = '';
         roomFilter.value = 'all';
         activeDay = 'all';
+        activeType = 'all';
 
         dayButtons.forEach((button) => {
             const isActive = button.dataset.scheduleDay === 'all';
+
+            button.classList.toggle('is-active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+        });
+
+        typeButtons.forEach((button) => {
+            const isActive = button.dataset.scheduleType === 'all';
 
             button.classList.toggle('is-active', isActive);
             button.setAttribute('aria-pressed', String(isActive));

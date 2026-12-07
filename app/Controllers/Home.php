@@ -63,6 +63,7 @@ class Home extends BaseController
             'scheduleActivities' => $eventSchedule->activities,
             'scheduleDays' => $eventSchedule->days,
             'scheduleRooms' => $eventSchedule->rooms,
+            'eventNewsItems' => array_slice($this->getEventNewsByPublicationDate(), 0, 3),
         ]);
     }
 
