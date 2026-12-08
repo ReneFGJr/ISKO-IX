@@ -9,13 +9,13 @@ class EventNews extends BaseConfig
     public array $items = [
         [
             'slug' => 'e-amanha',
-            'title' => 'É amanhã!',
-            'publishedAt' => '2026-12-08',
-            'summary' => 'Amanhã começa o período de submissões para o IX ISKO Brasil!',
+            'title' => 'Estão abertas as submissões!',
+            'publishedAt' => '2026-12-09',
+            'summary' => 'As submissões para o IX ISKO Brasil estão abertas! Os trabalhos podem ser enviados até 30.03.2027.',
             'image' => 'assets/news/e-amanha.webp',
             'imageAlt' => 'Calendário de mesa com um dia circulado em dourado, ao lado de um manuscrito impresso.',
             'content' => [
-                'Amanhã começa o período de submissões para o IX ISKO Brasil! Os trabalhos deverão ser entregues até o dia 30.03.27. Confira e baixe o template no site.',
+                'Estão abertas as submissões para o IX ISKO Brasil! Os trabalhos deverão ser enviados até 30.03.2027. Confira e baixe o template no site.',
             ],
             'link' => [
                 'path' => 'submissao#template-submissao',
@@ -35,7 +35,7 @@ class EventNews extends BaseConfig
         ],
         [
             'slug' => 'ix-isko-brasil-em-sao-carlos',
-            'title' => 'IX ISKO Brasil será realizado em São Carlos em 2027',
+            'title' => 'IX ISKO Brasil 2027 será realizado em São Carlos',
             'publishedAt' => '2026-12-04',
             'summary' => 'O encontro acontecerá de 23 a 25 de junho de 2027, em São Carlos, com foco na produção, organização e socialização do conhecimento.',
             'image' => 'assets/logo/logo.png',

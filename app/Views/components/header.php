@@ -31,11 +31,8 @@ $daysUntilEvent = $today->diff($eventStartDate)->days;
                     </span>
                 </a>
             </div>
-            <div class="col-lg-2 d-flex justify-content-center">
-                <img class="event-kicker-logo" src="<?= base_url('assets/logo/isko-brasil-mark.png') ?>" alt="Logo da ISKO Brasil">
-            </div>
-            <div class="col-lg-5 d-none d-lg-block text-lg-end">
-                <span class="event-kicker">ISKO Brasil - 20 anos de história</span>
+            <div class="col-lg-5 ms-lg-auto d-none d-lg-flex justify-content-end align-items-center">
+                <img class="img-fluid" src="<?= base_url('assets/logo/isko-international.png') ?>" width="400" alt="International Society for Knowledge Organization, realizadora do evento">
             </div>
         </div>
     </div>

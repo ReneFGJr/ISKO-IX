@@ -11,7 +11,7 @@ class Home extends BaseController
     public function index(): string
     {
         $institutions = config('Institutions');
-        $eventNewsItems = $this->getEventNewsByPublicationDate();
+        $eventNewsItems = $this->getPublishedEventNewsByPublicationDate();
 
         $timezone = new DateTimeZone('America/Sao_Paulo');
         $now = new DateTimeImmutable('now', $timezone);
@@ -61,9 +61,9 @@ class Home extends BaseController
                 continue;
             }
 
-            $moment['dateLabel'] = isset($moment['endDate'])
-                ? $startDate->format('d') . '–' . $endDate->format('d/m/Y')
-                : $startDate->format('d/m/Y');
+            $sameMonth = $startDate->format('Y-m') === $endDate->format('Y-m');
+            $moment['dateLabel'] = $startDate->format(isset($moment['endDate']) && $sameMonth ? 'd' : 'd/m/Y');
+            $moment['endDateLabel'] = $endDate->format('d/m/Y');
             $upcomingMoments[] = $moment;
         }
 
@@ -79,7 +79,12 @@ class Home extends BaseController
 
     public function submissao(): string
     {
-        return view('submissao');
+        $submission = config('EventMilestones')->items['submission'];
+
+        return view('submissao', [
+            'submissionStart' => new DateTimeImmutable($submission['date']),
+            'submissionEnd' => new DateTimeImmutable($submission['endDate']),
+        ]);
     }
 
     public function inscricoes(): string
@@ -91,7 +96,7 @@ class Home extends BaseController
     {
         $eventNews = config('EventNews');
 
-        foreach ($eventNews->items as $item) {
+        foreach ($this->getPublishedEventNewsByPublicationDate() as $item) {
             if ($item['slug'] === $slug) {
                 return view('noticia', [
                     'item' => $item,
@@ -178,10 +183,15 @@ class Home extends BaseController
     /**
      * @return list<array<string, mixed>>
      */
-    private function getEventNewsByPublicationDate(): array
+    private function getPublishedEventNewsByPublicationDate(): array
     {
         $eventNews = config('EventNews');
-        $items = $eventNews->items;
+        $timezone = new DateTimeZone('America/Sao_Paulo');
+        $today = new DateTimeImmutable('today', $timezone);
+        $items = array_filter(
+            $eventNews->items,
+            static fn (array $item): bool => new DateTimeImmutable($item['publishedAt'], $timezone) <= $today,
+        );
 
         usort(
             $items,

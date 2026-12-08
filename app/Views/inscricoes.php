@@ -16,7 +16,7 @@
                     <article class="card registration-option-card shadow-sm border-0 h-100">
                         <div class="card-body d-flex flex-column p-4 p-md-5">
                             <h2 class="h3 fw-bold">Inscrição para o evento</h2>
-                            <p class="text-secondary">As inscrições para a IX ISKO Brasil 2027 serão abertas em breve. O acesso ao formulário estará disponível nesta página.</p>
+                            <p class="text-secondary">As inscrições para o IX ISKO Brasil 2027 serão abertas em breve. O acesso ao formulário estará disponível nesta página.</p>
                             <button class="btn btn-outline-secondary mt-auto align-self-start" type="button" disabled>Disponível em breve</button>
                         </div>
                     </article>

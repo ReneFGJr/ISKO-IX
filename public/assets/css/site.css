@@ -130,8 +130,6 @@ body.site-intro-open { overflow: hidden; }
 .event-header-date { color: var(--isko-teal); font-weight: 600; white-space: nowrap; }
 .event-countdown { color: #b45309; font-weight: 600; white-space: nowrap; }
 .event-countdown--started { color: #dc2626; }
-.event-kicker { color: var(--isko-teal); font-weight: 600; }
-.event-kicker-logo { display: block; width: 7rem; height: 7rem; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(13, 48, 47, .24)); }
 @media (min-width: 992px) {
     .site-header-brand { transform: translateY(1.5rem); }
 }
@@ -737,23 +735,6 @@ body.site-intro-open { overflow: hidden; }
 
 .site-footer { background: #143e3d; }
 
-.footer-logo-stage { display: flex; justify-content: center; perspective: 700px; padding-top: 2rem; }
-.footer-organizer-logo {
-    display: block;
-    width: min(100%, 24rem);
-    height: auto;
-    padding: .75rem;
-    border-radius: .5rem;
-    background: #fff;
-}
-.footer-logo-3d {
-    display: block;
-    width: 7rem;
-    height: auto;
-    transform: rotateX(8deg) rotateY(-14deg);
-    transform-style: preserve-3d;
-    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .28)) drop-shadow(0 12px 7px rgba(0, 0, 0, .24));
-}
 .footer-links li + li { margin-top: .5rem; }
 .footer-links a,
 .footer-contact { color: rgba(255, 255, 255, .7); text-decoration: none; }

@@ -15,9 +15,11 @@
                 <?php if ($upcomingMoments !== []): ?>
                     <div class="row g-3">
                         <?php foreach ($upcomingMoments as $moment): ?>
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <article class="event-milestone-card rounded-4 h-100 p-4">
-                                    <time class="event-milestone-date" datetime="<?= esc($moment['date']) ?>"><?= esc($moment['dateLabel']) ?></time>
+                                    <span class="event-milestone-date">
+                                        <time datetime="<?= esc($moment['date']) ?>"><?= esc($moment['dateLabel']) ?></time><?php if (isset($moment['endDate'])): ?>–<time datetime="<?= esc($moment['endDate']) ?>"><?= esc($moment['endDateLabel']) ?></time><?php endif; ?>
+                                    </span>
                                     <h2 class="h5 fw-bold mt-3"><?= esc($moment['title']) ?></h2>
                                     <p class="text-secondary mb-0"><?= esc($moment['description']) ?></p>
                                 </article>
