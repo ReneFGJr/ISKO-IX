@@ -11,10 +11,27 @@ class Home extends BaseController
     public function index(): string
     {
         $institutions = config('Institutions');
-        $eventNewsItems = array_slice($this->getEventNewsByPublicationDate(), 0, 3);
+        $eventNewsItems = $this->getEventNewsByPublicationDate();
+
+        $timezone = new DateTimeZone('America/Sao_Paulo');
+        $now = new DateTimeImmutable('now', $timezone);
+        $newBadgeCount = 0;
+
+        foreach ($eventNewsItems as $index => $item) {
+            $publishedAt = new DateTimeImmutable($item['publishedAt'], $timezone);
+            $isNew = $publishedAt <= $now && $newBadgeCount < 3;
+
+            $eventNewsItems[$index]['isNew'] = $isNew;
+            $eventNewsItems[$index]['publishedDateLabel'] = $publishedAt->format('d/m/Y');
+
+            if ($isNew) {
+                $newBadgeCount++;
+            }
+        }
 
         return view('welcome_message', [
             'institutionGroups' => $institutions->groups,
+            'carouselNewsItems' => array_slice($eventNewsItems, 0, 3),
             'eventNewsItems' => $eventNewsItems,
             'showIntro' => $this->request->getGet('intro') === '1'
                 || $this->request->getCookie('isko_intro_skip') !== '1',
@@ -57,14 +74,7 @@ class Home extends BaseController
 
     public function programacaoAgenda(): string
     {
-        $eventSchedule = config('EventSchedule');
-
-        return view('programacao_agenda', [
-            'scheduleActivities' => $eventSchedule->activities,
-            'scheduleDays' => $eventSchedule->days,
-            'scheduleRooms' => $eventSchedule->rooms,
-            'eventNewsItems' => array_slice($this->getEventNewsByPublicationDate(), 0, 3),
-        ]);
+        return view('programacao_agenda');
     }
 
     public function submissao(): string
@@ -72,42 +82,9 @@ class Home extends BaseController
         return view('submissao');
     }
 
-    public function programacaoNoticias(): \CodeIgniter\HTTP\ResponseInterface
-    {
-        return $this->response
-            ->setHeader('Cache-Control', 'no-store')
-            ->setBody(view('components/app_news_cards', [
-                'eventNewsItems' => array_slice($this->getEventNewsByPublicationDate(), 0, 3),
-            ]));
-    }
-
     public function inscricoes(): string
     {
         return view('inscricoes');
-    }
-
-    public function noticias(): string
-    {
-        $timezone = new DateTimeZone('America/Sao_Paulo');
-        $now = new DateTimeImmutable('now', $timezone);
-        $eventNewsItems = $this->getEventNewsByPublicationDate();
-        $newBadgeCount = 0;
-
-        foreach ($eventNewsItems as $index => $item) {
-            $publishedAt = new DateTimeImmutable($item['publishedAt'], $timezone);
-            $isNew = $publishedAt <= $now && $newBadgeCount < 3;
-
-            $eventNewsItems[$index]['isNew'] = $isNew;
-            $eventNewsItems[$index]['publishedDateLabel'] = $publishedAt->format('d/m/Y');
-
-            if ($isNew) {
-                $newBadgeCount++;
-            }
-        }
-
-        return view('noticias', [
-            'eventNewsItems' => $eventNewsItems,
-        ]);
     }
 
     public function noticia(string $slug): string

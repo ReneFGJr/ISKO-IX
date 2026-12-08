@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Navegação principal" data-site-only>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Navegação principal">
     <div class="container">
         <a class="navbar-brand d-lg-none fw-semibold" href="<?= site_url('/') ?>">ISKO Brasil</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menu de navegação">
@@ -33,7 +33,6 @@
                     </ul>
                 </li>
                 <li class="nav-item"><a class="nav-link" href="<?= site_url('inscricoes') ?>">Inscrições</a></li>
-                <li class="nav-item"><a class="nav-link" href="<?= site_url('noticias') ?>">Notícias</a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= site_url('contato') ?>">Contato</a></li>
             </ul>
         </div>

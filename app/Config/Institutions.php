@@ -45,7 +45,7 @@ class Institutions extends BaseConfig
                 ],
                 [
                     'name' => 'Universidade Federal de São Carlos',
-                    'logo' => 'assets/logo/ufscar.svg',
+                    'logo' => 'assets/logo/ufscar-sigla.svg',
                     'url' => 'https://www.ufscar.br/',
                     'order' => 2,
                     'logoBackground' => 'ufscar-orange',
@@ -58,7 +58,7 @@ class Institutions extends BaseConfig
                 ],
                 [
                     'name' => 'Prefeitura do Campus USP de Ribeirão Preto',
-                    'logo' => 'assets/logo/usp-ribeirao-preto.png',
+                    'logo' => 'assets/logo/prefeitura-campus-usp-ribeirao-preto.jpg',
                     'url' => 'https://www.prefeiturarp.usp.br/',
                     'order' => 4,
                 ],

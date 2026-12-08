@@ -5,7 +5,7 @@
                 <h2 class="h5 text-white">IX ISKO Brasil 2027</h2>
                 <p class="mb-0 text-white-50">Encontro dedicado à pesquisa, às práticas e aos novos caminhos da organização do conhecimento.</p>
             </div>
-            <div class="col-6 col-lg-3" data-site-only>
+            <div class="col-6 col-lg-3">
                 <h2 class="h6 text-uppercase text-white">Navegue</h2>
                 <ul class="list-unstyled mb-0 footer-links">
                     <li><a href="<?= site_url('evento') ?>">O evento</a></li>
@@ -21,7 +21,11 @@
             </div>
         </div>
         <div class="footer-logo-stage">
-            <img class="footer-logo-3d" src="<?= base_url('assets/logo/isko-brasil-mark.png') ?>" alt="Logo da ISKO Brasil em perspectiva">
+            <?php if (! empty($footerOrganizer)): ?>
+                <img class="footer-organizer-logo" src="<?= esc(base_url($footerOrganizer['logo']), 'attr') ?>" alt="<?= esc($footerOrganizer['name'], 'attr') ?>">
+            <?php else: ?>
+                <img class="footer-logo-3d" src="<?= base_url('assets/logo/isko-brasil-mark.png') ?>" alt="Logo da ISKO Brasil em perspectiva">
+            <?php endif; ?>
         </div>
     </div>
     <div class="footer-bottom py-3">
@@ -38,6 +42,5 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-<script src="<?= base_url('assets/js/pwa.js') ?>" defer></script>
 </body>
 </html>

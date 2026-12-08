@@ -3,7 +3,7 @@
 <main>
     <section class="page-hero py-5">
         <div class="container py-4">
-            <a class="d-inline-block text-white mb-3" href="<?= site_url('noticias') ?>">&larr; Todas as notícias</a>
+            <a class="d-inline-block text-white mb-3" href="<?= site_url('/') . '#noticias' ?>">&larr; Todas as notícias</a>
             <span class="section-label d-block">Notícia</span>
             <h1 class="display-5 fw-bold mt-2 mb-3"><?= esc($item['title']) ?></h1>
             <p class="lead mb-0 content-narrow"><?= esc($item['summary']) ?></p>
@@ -21,7 +21,7 @@
                     <p class="fs-5"><a href="<?= esc(site_url($item['link']['path']), 'attr') ?>"><?= esc($item['link']['label']) ?></a></p>
                 <?php endif; ?>
             </article>
-            <a class="btn btn-outline-primary mt-3" href="<?= site_url('noticias') ?>">Ver todas as notícias</a>
+            <a class="btn btn-outline-primary mt-3" href="<?= site_url('/') . '#noticias' ?>">Ver todas as notícias</a>
         </div>
     </section>
 </main>

@@ -17,7 +17,7 @@
                     </div>
                     <p class="lead text-secondary mb-4">Um espaço de encontro, reflexão e construção coletiva sobre a organização do conhecimento no Brasil.</p>
                     <div class="d-flex flex-wrap gap-3" id="inscricoes">
-                        <a class="btn btn-primary btn-lg px-4" href="#submissoes">Saiba como participar</a>
+                        <a class="btn btn-primary btn-lg px-4" href="<?= site_url('submissao') ?>">Saiba como participar</a>
                         <a class="btn btn-outline-secondary btn-lg px-4" href="<?= site_url('programacao/geral') ?>">Ver programação</a>
                     </div>
                 </div>
@@ -28,12 +28,15 @@
         </div>
     </section>
 
-    <section class="py-5 bg-light" id="programacao">
+    <section class="py-5 bg-light" id="noticias" aria-labelledby="news-heading">
         <div class="container py-4">
-            <h2 class="section-label event-news-heading mb-4 text-center" id="event-news-heading">Acompanhe as notícias</h2>
-            <div class="carousel slide event-news-carousel" id="eventNewsCarousel" data-bs-ride="carousel" data-bs-interval="3000" aria-labelledby="event-news-heading">
+            <div class="mb-4 text-center">
+                <h2 class="h2 fw-bold mb-3" id="news-heading">Notícias</h2>
+                <p class="lead mb-0 mx-auto content-narrow">Acompanhe informações sobre a IX ISKO Brasil, sua programação e atividades.</p>
+            </div>
+            <div class="carousel slide event-news-carousel mb-5" id="eventNewsCarousel" data-bs-ride="carousel" data-bs-interval="3000" role="group" aria-label="Notícias em destaque">
                 <div class="carousel-inner">
-                    <?php foreach ($eventNewsItems as $index => $item): ?>
+                    <?php foreach ($carouselNewsItems as $index => $item): ?>
                         <div class="carousel-item <?= $index === 0 ? 'active' : '' ?>">
                             <a class="event-news-card-link" href="<?= site_url('noticias/' . $item['slug']) ?>">
                                 <article class="event-news-card mx-auto p-4 p-md-5 text-center">
@@ -54,43 +57,27 @@
                     <span aria-hidden="true">&rsaquo;</span>
                 </button>
                 <div class="carousel-indicators event-news-indicators">
-                    <?php foreach ($eventNewsItems as $index => $item): ?>
+                    <?php foreach ($carouselNewsItems as $index => $item): ?>
                         <button type="button" data-bs-target="#eventNewsCarousel" data-bs-slide-to="<?= $index ?>" class="<?= $index === 0 ? 'active' : '' ?>" aria-label="Ir para a notícia <?= $index + 1 ?>" <?= $index === 0 ? 'aria-current="true"' : '' ?>></button>
                     <?php endforeach; ?>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="home-app-promo py-4" aria-labelledby="home-app-promo-title">
-        <div class="container">
-            <div class="home-app-promo-card rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
-                <div>
-                    <p class="home-app-promo-kicker mb-2">Leve o IX ISKO Brasil com você</p>
-                    <h2 class="home-app-promo-title h4 mb-3" id="home-app-promo-title">Veja as últimas notícias e a programação do IX ISKO Brasil em primeira mão!</h2>
-                    <div class="home-app-promo-platforms align-items-center">
-                        <span>Disponível para</span>
-                        <span class="home-app-platform"><i class="bi bi-android" aria-hidden="true"></i><span class="visually-hidden">Android</span></span>
-                        <span>e</span>
-                        <span class="home-app-platform"><i class="bi bi-apple" aria-hidden="true"></i><span class="visually-hidden">iOS</span></span>
-                    </div>
-                </div>
-                <div class="home-app-promo-action mt-4 mt-md-0">
-                    <button class="btn home-pwa-install" type="button" data-pwa-install aria-describedby="home-pwa-install-help">Baixar app</button>
-                    <p class="home-pwa-install-help mt-2 mb-0" id="home-pwa-install-help" data-pwa-install-help aria-live="polite">Instale em seu dispositivo móvel e tenha a IX ISKO Brasil na palma da sua mão.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-5" id="submissoes">
-        <div class="container py-4">
-            <div class="callout rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
-                <div>
-                    <h2 class="h3 fw-bold">Participe do IX ISKO Brasil</h2>
-                    <p class="mb-md-0 text-secondary">Em breve, divulgaremos o calendário de submissões e inscrições.</p>
-                </div>
-                <a class="btn btn-primary flex-shrink-0 mt-3 mt-md-0" href="mailto:isko@isko.org.br">Receber informações</a>
+            <div class="event-news-grid">
+                <?php foreach ($eventNewsItems as $item): ?>
+                    <a class="event-news-list-link" href="<?= site_url('noticias/' . $item['slug']) ?>">
+                        <article class="card event-news-list-card shadow-sm">
+                            <?php if ($item['isNew']): ?>
+                                <span class="event-news-unread">Nova</span>
+                            <?php endif; ?>
+                            <img class="card-img-top event-news-thumbnail" src="<?= base_url($item['image']) ?>" alt="">
+                            <div class="card-body d-flex flex-column justify-content-center p-3">
+                                <time class="small text-secondary mb-2" datetime="<?= esc($item['publishedAt'], 'attr') ?>"><?= esc($item['publishedDateLabel']) ?></time>
+                                <h3 class="h4 fw-bold"><?= esc($item['title']) ?></h3>
+                                <p class="text-secondary mb-0"><?= esc($item['summary']) ?></p>
+                            </div>
+                        </article>
+                    </a>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
@@ -98,4 +85,7 @@
     <?= view('components/institutions', ['institutionGroups' => $institutionGroups ?? []]) ?>
 </main>
 
-<?= view('components/footer', ['showIntroLink' => true]) ?>
+<?= view('components/footer', [
+    'showIntroLink' => true,
+    'footerOrganizer' => $institutionGroups['realization']['institutions'][0] ?? null,
+]) ?>
