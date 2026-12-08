@@ -8,6 +8,7 @@ $routes->get('evento', 'Home::evento');
 $routes->get('programacao', 'Home::programacaoAgenda');
 $routes->get('programacao/geral', 'Home::programacaoGeral');
 $routes->get('programacao/agenda', 'Home::programacaoAgenda');
+$routes->get('programacao/noticias', 'Home::programacaoNoticias');
 $routes->get('submissao', 'Home::submissao');
 $routes->get('inscricoes', 'Home::inscricoes');
 $routes->get('noticias', 'Home::noticias');

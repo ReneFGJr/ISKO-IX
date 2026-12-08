@@ -11,22 +11,21 @@
 
     <section class="py-5">
         <div class="container py-3">
-            <div class="row g-4">
+            <div class="event-news-grid">
                 <?php foreach ($eventNewsItems as $item): ?>
-                    <div class="col-sm-6 col-lg-4">
-                        <a class="event-news-list-link" href="<?= site_url('noticias/' . $item['slug']) ?>">
-                            <article class="card event-news-list-card shadow-sm h-100">
-                                <?php if ($item['isNew']): ?>
-                                    <span class="event-news-unread">Nova</span>
-                                <?php endif; ?>
-                                <img class="card-img-top event-news-thumbnail" src="<?= base_url($item['image']) ?>" alt="">
-                                <div class="card-body d-flex flex-column justify-content-center p-3">
-                                    <h2 class="h4 fw-bold"><?= esc($item['title']) ?></h2>
-                                    <p class="text-secondary mb-0"><?= esc($item['summary']) ?></p>
-                                </div>
-                            </article>
-                        </a>
-                    </div>
+                    <a class="event-news-list-link" href="<?= site_url('noticias/' . $item['slug']) ?>">
+                        <article class="card event-news-list-card shadow-sm">
+                            <?php if ($item['isNew']): ?>
+                                <span class="event-news-unread">Nova</span>
+                            <?php endif; ?>
+                            <img class="card-img-top event-news-thumbnail" src="<?= base_url($item['image']) ?>" alt="">
+                            <div class="card-body d-flex flex-column justify-content-center p-3">
+                                <time class="small text-secondary mb-2" datetime="<?= esc($item['publishedAt'], 'attr') ?>"><?= esc($item['publishedDateLabel']) ?></time>
+                                <h2 class="h4 fw-bold"><?= esc($item['title']) ?></h2>
+                                <p class="text-secondary mb-0"><?= esc($item['summary']) ?></p>
+                            </div>
+                        </article>
+                    </a>
                 <?php endforeach; ?>
             </div>
         </div>

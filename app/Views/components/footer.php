@@ -5,7 +5,7 @@
                 <h2 class="h5 text-white">IX ISKO Brasil 2027</h2>
                 <p class="mb-0 text-white-50">Encontro dedicado à pesquisa, às práticas e aos novos caminhos da organização do conhecimento.</p>
             </div>
-            <div class="col-6 col-lg-3">
+            <div class="col-6 col-lg-3" data-site-only>
                 <h2 class="h6 text-uppercase text-white">Navegue</h2>
                 <ul class="list-unstyled mb-0 footer-links">
                     <li><a href="<?= site_url('evento') ?>">O evento</a></li>

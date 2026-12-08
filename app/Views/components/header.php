@@ -28,7 +28,10 @@ $daysUntilEvent = $today->diff($eventStartDate)->days;
         <div class="row align-items-center g-3">
             <div class="col-lg-5">
                 <a class="d-flex align-items-center gap-3 text-decoration-none site-header-brand" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
-                    <img class="site-header-logo" src="<?= base_url('assets/logo/header-2027.png') ?>" alt="IX ISKO Brasil 2027, São Carlos">
+                    <span class="site-header-logos">
+                        <img class="site-header-logo" src="<?= base_url('assets/logo/header-2027.png') ?>" alt="IX ISKO Brasil 2027, São Carlos">
+                        <img class="event-kicker-logo pwa-header-logo" src="<?= base_url('assets/logo/isko-brasil-mark.png') ?>" alt="Logo da ISKO Brasil">
+                    </span>
                     <span class="d-flex flex-column">
                         <small class="event-header-date"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>23-25 jun. 2027</small>
                         <small class="event-countdown<?= $eventStarted ? ' event-countdown--started' : '' ?>" aria-live="polite"><?= $eventStarted ? 'Começou!' : ($daysUntilEvent === 1 ? 'Falta 1 dia' : 'Faltam ' . $daysUntilEvent . ' dias') ?></small>

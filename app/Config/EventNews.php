@@ -8,6 +8,21 @@ class EventNews extends BaseConfig
 {
     public array $items = [
         [
+            'slug' => 'e-amanha',
+            'title' => 'É amanhã!',
+            'publishedAt' => '2026-12-08',
+            'summary' => 'Amanhã começa o período de submissões para o IX ISKO Brasil!',
+            'image' => 'assets/news/e-amanha.webp',
+            'imageAlt' => 'Calendário de mesa com um dia circulado em dourado, ao lado de um manuscrito impresso.',
+            'content' => [
+                'Amanhã começa o período de submissões para o IX ISKO Brasil! Os trabalhos deverão ser entregues até o dia 30.03.27. Confira e baixe o template no site.',
+            ],
+            'link' => [
+                'path' => 'submissao#template-submissao',
+                'label' => 'Template da Submissão',
+            ],
+        ],
+        [
             'slug' => 'submissoes-em-breve',
             'title' => 'Submissões em breve!',
             'publishedAt' => '2026-12-04',

@@ -17,6 +17,21 @@ $roomTitles = array_column($scheduleRooms, 'title', 'id');
         </div>
     </section>
 
+    <section class="py-5 bg-light" aria-labelledby="agenda-news-heading" data-pwa-only hidden>
+        <div class="container py-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <span class="section-label">Fique por dentro</span>
+                    <h2 class="h2 fw-bold mt-2 mb-0" id="agenda-news-heading">Últimas notícias</h2>
+                </div>
+                <a class="btn btn-outline-primary" href="<?= site_url('noticias') ?>">Ver todas as notícias</a>
+            </div>
+            <div class="row g-4" data-app-news-url="<?= esc(site_url('programacao/noticias'), 'attr') ?>">
+                <?= view('components/app_news_cards', ['eventNewsItems' => $eventNewsItems]) ?>
+            </div>
+        </div>
+    </section>
+
     <section class="py-5">
         <div class="container py-3">
             <p class="mb-4"><a class="btn btn-outline-primary" href="<?= site_url('programacao/geral') ?>">Ver programação geral</a></p>
@@ -230,33 +245,6 @@ $roomTitles = array_column($scheduleRooms, 'title', 'id');
                 <a class="btn btn-outline-primary" href="<?= site_url('/') ?>">
                     <i class="bi bi-house me-2" aria-hidden="true"></i>Site do evento do IX ISKO Brasil
                 </a>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-5 bg-light" aria-labelledby="agenda-news-heading" data-pwa-only hidden>
-        <div class="container py-3">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-                <div>
-                    <span class="section-label">Fique por dentro</span>
-                    <h2 class="h2 fw-bold mt-2 mb-0" id="agenda-news-heading">Últimas notícias</h2>
-                </div>
-                <a class="btn btn-outline-primary" href="<?= site_url('noticias') ?>">Ver todas as notícias</a>
-            </div>
-            <div class="row g-4">
-                <?php foreach ($eventNewsItems as $item): ?>
-                    <div class="col-sm-6 col-lg-4">
-                        <a class="event-news-list-link" href="<?= site_url('noticias/' . $item['slug']) ?>">
-                            <article class="card event-news-list-card shadow-sm h-100">
-                                <img class="card-img-top event-news-thumbnail" src="<?= base_url($item['image']) ?>" alt="">
-                                <div class="card-body d-flex flex-column justify-content-center p-3">
-                                    <h3 class="h4 fw-bold"><?= esc($item['title']) ?></h3>
-                                    <p class="text-secondary mb-0"><?= esc($item['summary']) ?></p>
-                                </div>
-                            </article>
-                        </a>
-                    </div>
-                <?php endforeach; ?>
             </div>
         </div>
     </section>

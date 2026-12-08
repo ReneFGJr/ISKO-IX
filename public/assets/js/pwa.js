@@ -5,6 +5,41 @@
     document.querySelectorAll('[data-pwa-only]').forEach((section) => {
         section.hidden = !isStandalone;
     });
+    document.querySelectorAll('[data-site-only]').forEach((section) => {
+        section.hidden = isStandalone;
+    });
+
+    const news = document.querySelector('[data-app-news-url]');
+    if (isStandalone && news) {
+        let refreshingNews = false;
+        const refreshNews = async () => {
+            if (document.hidden || refreshingNews) {
+                return;
+            }
+
+            refreshingNews = true;
+            try {
+                const response = await fetch(news.dataset.appNewsUrl, {cache: 'no-store', redirect: 'error'});
+                if (!response.ok) {
+                    return;
+                }
+                const cards = await response.text();
+                if (cards.trim() !== news.innerHTML.trim() && !news.contains(document.activeElement)) {
+                    news.innerHTML = cards;
+                }
+            } catch {
+                // Keep the news already displayed and retry on the next refresh.
+            } finally {
+                refreshingNews = false;
+            }
+        };
+
+        refreshNews();
+        document.addEventListener('visibilitychange', refreshNews);
+        window.addEventListener('pageshow', refreshNews);
+        window.addEventListener('online', refreshNews);
+        window.setInterval(refreshNews, 60_000);
+    }
 
     const manifestLink = document.querySelector('link[rel="manifest"]');
 

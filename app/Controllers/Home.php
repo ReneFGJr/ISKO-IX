@@ -72,6 +72,15 @@ class Home extends BaseController
         return view('submissao');
     }
 
+    public function programacaoNoticias(): \CodeIgniter\HTTP\ResponseInterface
+    {
+        return $this->response
+            ->setHeader('Cache-Control', 'no-store')
+            ->setBody(view('components/app_news_cards', [
+                'eventNewsItems' => array_slice($this->getEventNewsByPublicationDate(), 0, 3),
+            ]));
+    }
+
     public function inscricoes(): string
     {
         return view('inscricoes');
@@ -81,12 +90,20 @@ class Home extends BaseController
     {
         $timezone = new DateTimeZone('America/Sao_Paulo');
         $now = new DateTimeImmutable('now', $timezone);
-        $eventNewsItems = array_map(static function (array $item) use ($now, $timezone): array {
-            $publishedAt = new DateTimeImmutable($item['publishedAt'], $timezone);
-            $item['isNew'] = $now >= $publishedAt && $now < $publishedAt->modify('+10 days');
+        $eventNewsItems = $this->getEventNewsByPublicationDate();
+        $newBadgeCount = 0;
 
-            return $item;
-        }, $this->getEventNewsByPublicationDate());
+        foreach ($eventNewsItems as $index => $item) {
+            $publishedAt = new DateTimeImmutable($item['publishedAt'], $timezone);
+            $isNew = $publishedAt <= $now && $newBadgeCount < 3;
+
+            $eventNewsItems[$index]['isNew'] = $isNew;
+            $eventNewsItems[$index]['publishedDateLabel'] = $publishedAt->format('d/m/Y');
+
+            if ($isNew) {
+                $newBadgeCount++;
+            }
+        }
 
         return view('noticias', [
             'eventNewsItems' => $eventNewsItems,

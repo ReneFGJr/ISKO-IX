@@ -28,25 +28,6 @@
         </div>
     </section>
 
-    <section class="home-app-promo py-4" aria-labelledby="home-app-promo-title">
-        <div class="container">
-            <div class="home-app-promo-card rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
-                <div>
-                    <p class="home-app-promo-kicker mb-2">Agenda do evento no celular</p>
-                    <h2 class="home-app-promo-title h4 mb-3" id="home-app-promo-title">Veja as últimas notícias e a programação do IX ISKO Brasil em primeira mão!</h2>
-                    <div class="home-app-promo-platforms" aria-label="Disponível para Android e iOS">
-                        <span class="home-app-platform"><i class="bi bi-android" aria-hidden="true"></i>Android</span>
-                        <span class="home-app-platform"><i class="bi bi-apple" aria-hidden="true"></i>iOS</span>
-                    </div>
-                </div>
-                <div class="home-app-promo-action mt-4 mt-md-0">
-                    <button class="btn home-pwa-install" type="button" data-pwa-install aria-describedby="home-pwa-install-help">Baixar app</button>
-                    <p class="home-pwa-install-help mt-2 mb-0" id="home-pwa-install-help" data-pwa-install-help aria-live="polite">Instale em seu dispositivo móvel e tenha a IX ISKO Brasil na palma da sua mão.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="py-5 bg-light" id="programacao">
         <div class="container py-4">
             <h2 class="section-label event-news-heading mb-4 text-center" id="event-news-heading">Acompanhe as notícias</h2>
@@ -76,6 +57,27 @@
                     <?php foreach ($eventNewsItems as $index => $item): ?>
                         <button type="button" data-bs-target="#eventNewsCarousel" data-bs-slide-to="<?= $index ?>" class="<?= $index === 0 ? 'active' : '' ?>" aria-label="Ir para a notícia <?= $index + 1 ?>" <?= $index === 0 ? 'aria-current="true"' : '' ?>></button>
                     <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-app-promo py-4" aria-labelledby="home-app-promo-title">
+        <div class="container">
+            <div class="home-app-promo-card rounded-4 p-4 p-md-5 d-md-flex align-items-center justify-content-between gap-4">
+                <div>
+                    <p class="home-app-promo-kicker mb-2">Leve o IX ISKO Brasil com você</p>
+                    <h2 class="home-app-promo-title h4 mb-3" id="home-app-promo-title">Veja as últimas notícias e a programação do IX ISKO Brasil em primeira mão!</h2>
+                    <div class="home-app-promo-platforms align-items-center">
+                        <span>Disponível para</span>
+                        <span class="home-app-platform"><i class="bi bi-android" aria-hidden="true"></i><span class="visually-hidden">Android</span></span>
+                        <span>e</span>
+                        <span class="home-app-platform"><i class="bi bi-apple" aria-hidden="true"></i><span class="visually-hidden">iOS</span></span>
+                    </div>
+                </div>
+                <div class="home-app-promo-action mt-4 mt-md-0">
+                    <button class="btn home-pwa-install" type="button" data-pwa-install aria-describedby="home-pwa-install-help">Baixar app</button>
+                    <p class="home-pwa-install-help mt-2 mb-0" id="home-pwa-install-help" data-pwa-install-help aria-live="polite">Instale em seu dispositivo móvel e tenha a IX ISKO Brasil na palma da sua mão.</p>
                 </div>
             </div>
         </div>
