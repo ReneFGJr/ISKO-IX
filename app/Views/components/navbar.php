@@ -1,11 +1,14 @@
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Navegação principal">
-    <div class="container">
-        <a class="navbar-brand d-lg-none fw-semibold" href="<?= site_url('/') ?>">ISKO Brasil</a>
+<nav class="navbar navbar-expand-lg navbar-light sticky-top" aria-label="Navegação principal">
+    <div class="container-fluid px-0">
+        <a class="site-header-brand" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
+            <img class="site-header-logo" src="<?= base_url('assets/logo/header-2027.png') ?>" alt="IX ISKO Brasil 2027, São Carlos">
+        </a>
+        <img class="site-org-logo d-lg-none" src="<?= base_url('assets/logo/isko-international.png') ?>" width="350" alt="International Society for Knowledge Organization, realizadora do evento">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menu de navegação">
-            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon"></span> Menu
         </button>
         <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item"><a class="nav-link active" aria-current="page" href="<?= site_url('/') ?>">Início</a></li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="<?= site_url('evento') ?>" role="button" data-bs-toggle="dropdown" aria-expanded="false">O evento</a>

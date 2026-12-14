@@ -25,9 +25,6 @@
         <div class="container footer-bottom-content small">
             <div class="footer-bottom-info">
                 <span>&copy; <?= date('Y') ?> ISKO Brasil. Todos os direitos reservados.</span>
-                <?php if (! empty($showIntroLink)): ?>
-                    <a class="footer-intro-link" href="<?= site_url('/?intro=1') ?>">Bem-vindo ao IX ISKO Brasil</a>
-                <?php endif; ?>
             </div>
             <span>IX ISKO Brasil · São Carlos 2027</span>
         </div>

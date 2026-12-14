@@ -19,23 +19,12 @@ $today = new DateTimeImmutable('today', $eventTimezone);
 $eventStarted = $today >= $eventStartDate;
 $daysUntilEvent = $today->diff($eventStartDate)->days;
 ?>
-<header class="site-header border-bottom">
-    <div class="container pt-3 pt-lg-4 pb-3 pb-lg-4">
-        <div class="row align-items-center g-3">
-            <div class="col-lg-5">
-                <a class="d-flex align-items-center gap-3 text-decoration-none site-header-brand" href="<?= site_url('/') ?>" aria-label="Página inicial do IX ISKO Brasil 2027">
-                    <img class="site-header-logo" src="<?= base_url('assets/logo/header-2027.png') ?>" alt="IX ISKO Brasil 2027, São Carlos">
-                    <span class="d-flex flex-column">
-                        <small class="event-header-date"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>23-25 jun. 2027</small>
-                        <small class="event-countdown<?= $eventStarted ? ' event-countdown--started' : '' ?>" aria-live="polite"><?= $eventStarted ? 'Começou!' : ($daysUntilEvent === 1 ? 'Falta 1 dia' : 'Faltam ' . $daysUntilEvent . ' dias') ?></small>
-                    </span>
-                </a>
-            </div>
-            <div class="col-lg-5 ms-lg-auto d-none d-lg-flex justify-content-end align-items-center">
-                <img class="img-fluid" src="<?= base_url('assets/logo/isko-international.png') ?>" width="400" alt="International Society for Knowledge Organization, realizadora do evento">
-            </div>
-        </div>
+<header class="site-header">
+    <div class="event-header-date">
+        <time datetime="2027-06-23">23-25 jun. 2027</time>
+        <small class="event-countdown<?= $eventStarted ? ' event-countdown--started' : '' ?>" aria-live="polite"><?= $eventStarted ? 'Começou!' : ($daysUntilEvent === 1 ? 'Falta 1 dia' : 'Faltam ' . $daysUntilEvent . ' dias') ?></small>
     </div>
+    <img class="site-org-logo d-none d-lg-block" src="<?= base_url('assets/logo/isko-international.png') ?>" width="350" alt="International Society for Knowledge Organization, realizadora do evento">
 </header>
 
 <?= view('components/navbar') ?>

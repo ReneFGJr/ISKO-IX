@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternativas de cabeçalho • IX ISKO Brasil</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f2;color:#14504e;font:16px/1.45 system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:28px 3% 60px}h1{font-size:clamp(24px,3vw,36px);margin:0}p{margin:4px 0 16px;color:#456461}h2{font-size:20px;margin:32px 0 0}button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #b4cdca;padding:7px 16px;border-radius:24px}button[aria-pressed=true]{background:#14504e;color:white}
+section{container-type:inline-size;margin:auto;background:white;box-shadow:0 4px 16px #143e3912;border-radius:8px;overflow:hidden}
+.mobile section{max-width:390px}
+header,nav,.when,.bar{display:flex;align-items:center;justify-content:space-between}
+header{padding:14px 6%;gap:22px}.brand{width:128px;display:block}.org{width:min(30%,320px)}.when{flex-direction:column;gap:4px;font-weight:650;font-size:20px}.count{font-size:15px;color:#914800;background:#fff2cd;padding:3px 14px;border-radius:24px}
+nav{justify-content:center;gap:4cqw;color:white;background:#14504e;font-size:15px;font-weight:550}nav span{padding:15px 0;border-bottom:3px solid transparent}nav span:first-child{border-color:#ffbd16}
+.bar{background:#14504e;color:white;padding:7px 6%}.bar .when{flex-direction:row;gap:20px;font-size:15px}.bar .count{background:none;color:#ffcf57;padding:0}.bar .org{width:190px;background:white;padding:4px 12px;border-radius:4px}
+.b nav{color:#14504e;background:white;gap:2.6cqw}.b nav span:nth-child(4){background:#1f706d;color:white;padding:10px 17px;border:0;border-radius:6px}.b .brand{width:103px}
+.c header{justify-content:center;padding:16px 6%;gap:5cqw}.c .brand{width:115px}.c .org{width:265px}.c .when{border-left:1px solid #cadad8;padding-left:5cqw;align-items:start;font-size:18px}.c .count{background:none;padding:0}.c nav{background:#fff9e9;color:#14504e;border-top:1px solid #f5e6be}
+details{display:none}
+@container(max-width:850px){
+header,.c header{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:15px 5%}.brand,.b .brand,.c .brand{width:90px}.when,.c .when{font-size:16px;justify-self:end}.count{font-size:14px}.org,.c .org{grid-column:1/-1;width:190px;justify-self:center}
+nav{display:none}details{display:block;background:#14504e;color:white;padding:12px 5%}summary{cursor:pointer}details span{display:block;padding:8px 0}.bar{justify-content:center}.bar .when{font-size:14px;gap:12px}.bar .org{display:none}.b header .org{grid-column:auto;width:100%;max-width:205px}.c .org{grid-row:2}.c details{background:#fff9e9;color:#14504e}
+}
+@container(min-width:851px){.b header .org{display:none}}
+.revised .bar{background:white;color:#14504e;padding:10px 6%}
+.revised .bar .org{width:min(36cqw,350px);padding:0}
+.revised .bar .when{font-size:18px;gap:18px}
+.revised .brand{mix-blend-mode:multiply}
+.revised .count{border-radius:0;color:#914800;border-left:1px solid #e3c986;padding-left:18px}
+.revised header,.revised details{background:#fff9e9;color:#14504e;border-top:1px solid #f5e6be}
+.revised header{padding:8px 6%}
+.revised nav{background:transparent;gap:clamp(14px,2.5cqw,40px)}
+.revised nav span{white-space:nowrap}
+.revised nav span:nth-child(4){background:#14504e}
+@container(max-width:850px){
+    .revised .bar{padding:12px 4%}
+    .revised .bar .when{font-size:clamp(12px,4cqw,16px);gap:12px}
+    .revised .count{font-size:inherit;padding-left:12px}
+    .revised header{padding:8px 4%;gap:5cqw}
+    .revised header .brand{width:min(23cqw,100px)}
+    .revised header .org{max-width:325px;justify-self:end}
+}
+</style>
+<main>
+<h1>Cabeçalho do IX ISKO Brasil</h1>
+<p>Compare a nova versão com as duas referências. Os menus são ilustrativos e a contagem acompanha a data de hoje.</p>
+<button aria-pressed="true">Largura disponível</button> <button aria-pressed="false">Celular</button>
+<h2>02 &nbsp; Versão revisada</h2>
+<p>A marca internacional ocupa o lado direito da faixa branca. O menu em creme mantém a marca do evento à esquerda e destaca Submissões em verde.</p>
+<section class="b revised"></section>
+<h2>02 &nbsp; Versão anterior</h2>
+<p>A faixa superior reúne a data, a contagem e a marca internacional. Submissões ganha destaque no menu.</p>
+<section class="b"></section>
+<h2>03 &nbsp; Marcas agrupadas</h2>
+<p>As duas marcas ficam próximas e uma linha separa a data. O menu claro dá continuidade ao fundo da página.</p>
+<section class="c"></section>
+</main>
+<script>
+const brand='<img class="brand" src="assets/logo/header-2027.png" alt="IX ISKO Brasil 2027">';
+const org='<img class="org" src="assets/logo/isko-international.png" alt="International Society for Knowledge Organization">';
+const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const days=Math.round((Date.parse('2027-06-23')-Date.parse(today))/86400000);
+const when='<div class="when">23-25 jun. 2027 <span class="count">'+(days<=0?'Começou!':days===1?'Falta 1 dia':'Faltam '+days+' dias')+'</span></div>';
+const items=['Início','O evento ▾','Programação ▾','Submissões ▾','Inscrições','Contato'].map(x=>'<span>'+x+'</span>').join('');
+const nav='<nav>'+items+'</nav>';
+const menu='<details><summary>Menu</summary>'+items+'</details>';
+document.querySelectorAll('.b').forEach(section=>{
+    section.innerHTML='<div class="bar">'+when+org+'</div><header>'+brand+nav+org+'</header>'+menu;
+});
+document.querySelector('.c').innerHTML='<header>'+brand+org+when+'</header>'+nav+menu;
+document.querySelectorAll('button').forEach((b,i,all)=>b.onclick=()=>{
+document.body.classList.toggle('mobile',i===1);
+all.forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+</script>
+</html>

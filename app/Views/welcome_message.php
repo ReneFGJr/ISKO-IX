@@ -1,9 +1,5 @@
 <?= view('components/header', ['title' => 'IX ISKO Brasil 2027']) ?>
 
-<?php if ($showIntro ?? true): ?>
-    <?= view('components/site_intro') ?>
-<?php endif; ?>
-
 <main>
     <section id="evento" aria-label="Destaques">
         <div class="carousel slide event-news-carousel" id="eventNewsCarousel" data-bs-ride="carousel" data-bs-interval="8000" role="group" aria-label="Notícias em destaque">
@@ -90,6 +86,5 @@
 </main>
 
 <?= view('components/footer', [
-    'showIntroLink' => true,
     'footerOrganizer' => $institutionGroups['realization']['institutions'][0] ?? null,
 ]) ?>

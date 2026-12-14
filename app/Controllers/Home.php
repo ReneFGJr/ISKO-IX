@@ -30,8 +30,6 @@ class Home extends BaseController
             'institutionGroups' => $institutions->groups,
             'carouselNewsItems' => array_slice($eventNewsItems, 0, $carouselLimit),
             'eventNewsItems' => $eventNewsItems,
-            'showIntro' => $this->request->getGet('intro') === '1'
-                || $this->request->getCookie('isko_intro_skip') !== '1',
         ]);
     }
 
