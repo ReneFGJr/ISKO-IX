@@ -217,7 +217,24 @@ body.site-intro-open { overflow: hidden; }
 .btn-primary { --bs-btn-bg: var(--isko-teal); --bs-btn-border-color: var(--isko-teal); --bs-btn-hover-bg: var(--isko-teal-dark); --bs-btn-hover-border-color: var(--isko-teal-dark); }
 .section-label { color: var(--isko-teal); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .content-narrow { max-width: 42rem; }
-.event-news-carousel { max-width: 72rem; margin-inline: auto; }
+/* O banner determina a altura do carrossel mesmo quando outro slide está ativo. */
+.event-news-carousel .carousel-inner { display: grid; }
+.event-news-carousel .carousel-item {
+    grid-area: 1 / 1;
+    display: block;
+    min-width: 0;
+    margin: 0;
+}
+.event-news-carousel .carousel-item:not(.active, .carousel-item-next, .carousel-item-prev) {
+    visibility: hidden;
+}
+.event-news-carousel .hero,
+.event-news-card-link,
+.event-news-card { height: 100%; }
+.hero h1 a:hover { text-decoration: underline !important; }
+@media (max-width: 1419.98px) {
+    .event-news-carousel .event-news-control { top: auto; bottom: .25rem; transform: none; }
+}
 .event-news-card-link,
 .event-news-list-link { display: block; color: inherit; text-decoration: none; }
 .event-news-card-link:focus-visible,
@@ -228,10 +245,7 @@ body.site-intro-open { overflow: hidden; }
     display: grid;
     align-content: center;
     min-height: 20rem;
-    margin-inline: 3.5rem;
     overflow: hidden;
-    border: 1px solid #e3eceb;
-    border-radius: 1rem;
     background: var(--isko-cream);
     box-shadow: 0 .5rem 1.5rem rgba(13, 48, 47, .08);
     transition: transform .18s ease, box-shadow .18s ease;
@@ -279,7 +293,6 @@ body.site-intro-open { overflow: hidden; }
 }
 .event-news-card h3 { color: var(--isko-teal-dark); }
 .event-news-card p { max-width: 42rem; margin-inline: auto; }
-.event-news-card-link:hover .event-news-card,
 .event-news-list-link:hover .event-news-list-card {
     transform: translateY(-2px);
     box-shadow: 0 .75rem 1.5rem rgba(13, 48, 47, .14) !important;
@@ -347,9 +360,13 @@ body.site-intro-open { overflow: hidden; }
 .event-news-control--prev { left: 0; }
 .event-news-control--next { right: 0; }
 .event-news-indicators {
-    position: static;
+    bottom: .5rem;
     gap: .5rem;
-    margin: 1.25rem 0 0;
+    margin: 0 auto;
+    width: fit-content;
+    padding: .75rem 1rem;
+    background: #ffffffdf;
+    border-radius: 2rem;
 }
 .event-news-indicators [data-bs-target] {
     width: .55rem;

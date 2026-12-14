@@ -13,25 +13,22 @@ class Home extends BaseController
         $institutions = config('Institutions');
         $eventNewsItems = $this->getPublishedEventNewsByPublicationDate();
 
-        $timezone = new DateTimeZone('America/Sao_Paulo');
-        $now = new DateTimeImmutable('now', $timezone);
-        $newBadgeCount = 0;
+        // A ordenação estável preserva a ordem de publicação das demais notícias.
+        usort($eventNewsItems, static fn (array $a, array $b): int =>
+            ($b['featured'] ?? false) <=> ($a['featured'] ?? false)
+        );
 
+        $timezone = new DateTimeZone('America/Sao_Paulo');
+        $carouselLimit = 3;
         foreach ($eventNewsItems as $index => $item) {
             $publishedAt = new DateTimeImmutable($item['publishedAt'], $timezone);
-            $isNew = $publishedAt <= $now && $newBadgeCount < 3;
-
-            $eventNewsItems[$index]['isNew'] = $isNew;
+            $eventNewsItems[$index]['isNew'] = $index < $carouselLimit;
             $eventNewsItems[$index]['publishedDateLabel'] = $publishedAt->format('d/m/Y');
-
-            if ($isNew) {
-                $newBadgeCount++;
-            }
         }
 
         return view('welcome_message', [
             'institutionGroups' => $institutions->groups,
-            'carouselNewsItems' => array_slice($eventNewsItems, 0, 3),
+            'carouselNewsItems' => array_slice($eventNewsItems, 0, $carouselLimit),
             'eventNewsItems' => $eventNewsItems,
             'showIntro' => $this->request->getGet('intro') === '1'
                 || $this->request->getCookie('isko_intro_skip') !== '1',

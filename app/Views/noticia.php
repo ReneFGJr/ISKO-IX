@@ -20,6 +20,9 @@
                 <?php if (isset($item['link'])): ?>
                     <p class="fs-5"><a href="<?= esc(site_url($item['link']['path']), 'attr') ?>"><?= esc($item['link']['label']) ?></a></p>
                 <?php endif; ?>
+                <?php if (! empty($item['links'])): ?>
+                    <?= view('components/news_links', ['links' => $item['links']]) ?>
+                <?php endif; ?>
             </article>
             <a class="btn btn-outline-primary mt-3" href="<?= site_url('/') . '#noticias' ?>">Ver todas as notícias</a>
         </div>
