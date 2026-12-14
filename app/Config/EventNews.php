@@ -21,6 +21,10 @@ class EventNews extends BaseConfig
                 'path' => 'submissao#template-submissao',
                 'label' => 'Template da Submissão',
             ],
+            'externalLink' => [
+                'url' => 'https://isko.org.br/ojs',
+                'label' => 'Sistema de submissão',
+            ],
         ],
         [
             'slug' => 'ix-isko-brasil-em-sao-carlos',
