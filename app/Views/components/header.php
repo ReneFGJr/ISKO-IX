@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#155e59">
     <title><?= esc($title ?? 'IX ISKO Brasil 2027') ?></title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap-5.3.8.min.css') ?>">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/site.css') ?>?v=<?= hash_file('crc32b', FCPATH . 'assets/css/site.css') ?>">
 </head>
 <body class="d-flex flex-column min-vh-100">
 <?php
