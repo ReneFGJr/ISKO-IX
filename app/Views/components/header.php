@@ -21,10 +21,15 @@ $daysUntilEvent = $today->diff($eventStartDate)->days;
 ?>
 <header class="site-header">
     <div class="event-header-date">
-        <time datetime="2027-06-23">23-25 jun. 2027</time>
+        <div class="event-details">
+            <time datetime="2027-06-23">23-25 jun. 2027</time>
+            <span>São Carlos / SP</span>
+        </div>
         <small class="event-countdown<?= $eventStarted ? ' event-countdown--started' : '' ?>" aria-live="polite"><?= $eventStarted ? 'Começou!' : ($daysUntilEvent === 1 ? 'Falta 1 dia' : 'Faltam ' . $daysUntilEvent . ' dias') ?></small>
     </div>
-    <img class="site-org-logo d-none d-lg-block" src="<?= base_url('assets/logo/isko-international.png') ?>" width="350" alt="International Society for Knowledge Organization, realizadora do evento">
+    <a class="d-none d-lg-block" href="https://isko.org.br/" target="_blank" rel="noopener noreferrer" aria-label="Site da ISKO Brasil (abre em nova aba)">
+        <img class="site-org-logo" src="<?= base_url('assets/logo/isko-international.png') ?>" width="350" alt="International Society for Knowledge Organization, realizadora do evento">
+    </a>
 </header>
 
 <?= view('components/navbar') ?>
