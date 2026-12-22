@@ -31,6 +31,9 @@
                     <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Universidade+Federal+de+S%C3%A3o+Carlos+UFSCar+Campus+S%C3%A3o+Carlos" target="_blank" rel="noopener noreferrer">
                         <i class="bi bi-map me-2" aria-hidden="true"></i>Abrir no Google Maps
                     </a>
+                    <div class="mt-2 small">
+                        <a class="link-secondary link-offset-2 link-underline-opacity-50 link-underline-opacity-100-hover" href="https://www.ufscar.br/" target="_blank" rel="noopener noreferrer">Conheça a UFSCar<span class="visually-hidden"> (abre em nova aba)</span></a>
+                    </div>
                 </div>
                 <div class="col-lg-7">
                     <div class="map-wrapper shadow-sm">

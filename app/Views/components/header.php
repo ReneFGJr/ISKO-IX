@@ -24,6 +24,7 @@ $daysUntilEvent = $today->diff($eventStartDate)->days;
         <div class="event-details">
             <time datetime="2027-06-23">23-25 jun. 2027</time>
             <span>São Carlos / SP</span>
+            <span>UFSCar</span>
         </div>
         <small class="event-countdown<?= $eventStarted ? ' event-countdown--started' : '' ?>" aria-live="polite"><?= $eventStarted ? 'Começou!' : ($daysUntilEvent === 1 ? 'Falta 1 dia' : 'Faltam ' . $daysUntilEvent . ' dias') ?></small>
     </div>

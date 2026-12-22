@@ -26,7 +26,8 @@ body { color: #203232; }
 .event-details {
     display: flex;
     flex-direction: column;
-    font-size: calc(1em - 2px);
+    text-align: center;
+    font-size: calc(1em - 4px);
     line-height: 1.3;
 }
 .event-countdown { border-left: 1px solid #e3c986; padding-left: 18px; font-size: 15px; color: #914800; }

@@ -16,7 +16,13 @@
             </div>
             <div class="col-6 col-lg-4">
                 <h2 class="h6 text-uppercase text-white">Local</h2>
-                <p class="mb-2 text-white-50"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>São Carlos, SP · Brasil</p>
+                <p class="d-flex mb-2 text-white-50">
+                    <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>
+                    <span>
+                        <a class="footer-contact" href="https://www.saocarlos.sp.gov.br/index.php/cidade.html" target="_blank" rel="noopener noreferrer">São Carlos, SP · Brasil<span class="visually-hidden"> — Prefeitura de São Carlos (abre em nova aba)</span></a><br>
+                        <a class="footer-contact" href="<?= site_url('evento#local-evento') ?>">UFSCar</a>
+                    </span>
+                </p>
                 <a class="footer-contact" href="mailto:isko@isko.org.br"><i class="bi bi-envelope me-2" aria-hidden="true"></i>isko@isko.org.br</a>
             </div>
         </div>
